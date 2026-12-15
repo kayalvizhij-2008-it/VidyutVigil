@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: vidyutvigil-backend
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python scripts/seed_and_train.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: VIDYUTVIGIL_CORS_ORIGINS
+        value: https://vidyutvigil-frontend.onrender.com
+  - type: web
+    name: vidyutvigil-frontend
+    env: node
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://vidyutvigil-backend.onrender.com

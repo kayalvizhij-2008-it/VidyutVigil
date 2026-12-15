@@ -1,0 +1,10 @@
+{
+  "name": "VidyutVigil",
+  "short_name": "VidyutVigil",
+  "description": "Predict. Prioritise. Prevent. Predictive maintenance of distribution transformers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070B14",
+  "theme_color": "#06B6D4",
+  "icons": []
+}

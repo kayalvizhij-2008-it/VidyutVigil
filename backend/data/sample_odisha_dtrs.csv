@@ -1,0 +1,201 @@
+dtr_id,discom,division,circle,sub_division,feeder,capacity_kva,age_years,installation_date,last_inspection_date,feeder_load_kw,ambient_temp_c,oil_temp_c,past_fault_count,last_fault_date,maintenance_notes,risk_score_30d,health_index,data_confidence,latitude,longitude,target_30d_failure
+DTR-001,TPCODL,Div-1,Circle-C,SubDiv-1,Feeder-8,150,24,2011-07-16,2024-06-24,135,33.8,39.9,5,2023-01-01,oil seepage frequent tripping,61.8,38.2,Moderate,21.635,84.882,1
+DTR-002,TPCODL,Div-2,Circle-D,SubDiv-2,Feeder-9,150,7,2024-05-10,2023-09-03,60,23.9,32.2,4,2023-01-01,oil seepage frequent tripping,41.7,58.3,Moderate,20.236,85.173,0
+DTR-003,TPNODL,Div-5,Circle-B,SubDiv-3,Feeder-3,100,22,2013-06-02,2023-07-31,39,26.7,27.4,6,2023-01-01,oil seepage frequent tripping LT fuse blow,37.9,62.1,High,22.105,86.734,0
+DTR-004,TPWODL,Div-5,Circle-B,SubDiv-1,Feeder-15,250,9,2024-11-03,2024-04-12,228,35.7,50.0,1,2023-01-01,"No issues detected, routine service",29.0,71.0,Moderate,22.829,87.505,0
+DTR-005,TPSODL,Div-4,Circle-D,SubDiv-1,Feeder-9,150,8,2021-03-05,2024-01-29,168,30.6,44.9,3,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,45.5,54.5,Sparse,20.329,86.51,0
+DTR-006,TPSODL,Div-5,Circle-A,SubDiv-2,Feeder-13,315,15,2017-12-08,2024-12-09,394,22.2,37.2,7,2023-01-01,oil seepage frequent tripping overheating phase unbalance LT fuse blow,64.1,35.9,Moderate,20.01,86.888,1
+DTR-007,TPWODL,Div-5,Circle-A,SubDiv-3,Feeder-10,315,20,2012-12-25,2023-09-30,151,41.1,51.1,4,2023-01-01,oil seepage frequent tripping,41.7,58.3,High,22.42,84.958,0
+DTR-008,TPCODL,Div-1,Circle-D,SubDiv-1,Feeder-18,150,5,2019-11-24,2024-11-22,72,32.6,39.4,0,2023-01-01,phase unbalance LT fuse blow,30.4,69.6,High,22.015,85.494,0
+DTR-009,TPSODL,Div-1,Circle-B,SubDiv-1,Feeder-3,200,1,2018-10-28,2023-06-17,108,23.4,31.2,0,2023-01-01,"No issues detected, routine service",26.6,73.4,Moderate,21.456,86.157,0
+DTR-010,TPSODL,Div-2,Circle-D,SubDiv-2,Feeder-7,100,4,2019-11-19,2023-09-16,75,39.3,43.8,0,2023-01-01,LT fuse blow loose jumper/bushing,21.4,78.6,Sparse,21.609,84.561,0
+DTR-011,TPSODL,Div-2,Circle-A,SubDiv-2,Feeder-18,100,2,2019-10-13,2024-01-30,32,23.9,30.3,0,2023-01-01,"No issues detected, routine service",20.1,79.9,Moderate,21.137,87.941,0
+DTR-012,TPSODL,Div-3,Circle-D,SubDiv-3,Feeder-18,250,5,2012-11-06,2023-06-08,90,36.7,36.6,1,2023-01-01,"No issues detected, routine service",19.8,80.2,Moderate,22.882,84.32,0
+DTR-013,TPCODL,Div-2,Circle-D,SubDiv-1,Feeder-19,150,19,2018-12-01,2024-03-28,114,33.7,43.0,6,2023-01-01,oil seepage frequent tripping LT fuse blow,55.4,44.6,High,20.9,85.265,0
+DTR-014,TPCODL,Div-1,Circle-D,SubDiv-3,Feeder-19,100,3,2018-01-24,2024-01-05,45,29.0,30.1,0,2023-01-01,loose jumper/bushing,17.1,82.9,High,22.962,86.616,0
+DTR-015,TPNODL,Div-1,Circle-B,SubDiv-2,Feeder-4,100,24,2018-04-19,2023-07-18,97,36.4,45.1,7,2023-01-01,oil seepage frequent tripping loose jumper/bushing,60.9,39.1,Moderate,22.488,84.176,1
+DTR-016,TPWODL,Div-3,Circle-B,SubDiv-3,Feeder-15,315,23,2016-05-31,2023-01-08,120,39.7,48.3,9,2023-01-01,oil seepage frequent tripping,50.5,49.5,Moderate,21.094,87.732,0
+DTR-017,TPCODL,Div-3,Circle-B,SubDiv-3,Feeder-8,100,12,2021-09-13,2024-10-07,75,34.4,39.9,3,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow loose jumper/bushing,45.6,54.4,Moderate,22.21,85.329,0
+DTR-018,TPWODL,Div-3,Circle-B,SubDiv-3,Feeder-4,250,2,2022-11-17,2023-06-12,300,31.2,43.7,0,2023-01-01,overheating,26.0,74.0,Moderate,22.32,85.405,0
+DTR-019,TPNODL,Div-1,Circle-A,SubDiv-2,Feeder-6,315,9,2010-07-29,2024-03-11,214,37.7,45.2,5,2023-01-01,oil seepage frequent tripping LT fuse blow,46.2,53.8,Moderate,21.56,87.226,0
+DTR-020,TPWODL,Div-3,Circle-D,SubDiv-1,Feeder-11,315,11,2019-12-14,2023-04-01,406,32.1,47.1,4,2023-01-01,oil seepage frequent tripping overheating,57.3,42.7,High,22.032,87.611,0
+DTR-021,TPNODL,Div-4,Circle-E,SubDiv-1,Feeder-10,200,7,2016-06-12,2024-02-28,204,31.3,43.0,1,2023-01-01,LT fuse blow loose jumper/bushing,32.6,67.4,High,20.851,86.655,0
+DTR-022,TPCODL,Div-2,Circle-C,SubDiv-1,Feeder-7,150,1,2010-09-11,2024-12-19,146,37.4,48.6,3,2023-01-01,oil seepage frequent tripping,35.8,64.2,High,20.017,87.004,0
+DTR-023,TPCODL,Div-4,Circle-B,SubDiv-1,Feeder-17,250,2,2018-05-12,2024-10-31,108,24.7,29.5,2,2023-01-01,phase unbalance loose jumper/bushing,36.2,63.8,High,22.158,86.019,0
+DTR-024,TPSODL,Div-2,Circle-D,SubDiv-2,Feeder-9,150,21,2014-02-28,2024-07-21,124,26.8,36.2,6,2023-01-01,oil seepage frequent tripping loose jumper/bushing,51.5,48.5,Sparse,21.149,84.611,0
+DTR-025,TPSODL,Div-4,Circle-C,SubDiv-3,Feeder-15,250,2,2013-02-07,2023-11-03,325,33.7,48.7,3,2023-01-01,oil seepage frequent tripping overheating,37.7,62.3,High,22.86,85.676,0
+DTR-026,TPWODL,Div-4,Circle-B,SubDiv-2,Feeder-14,250,1,2015-11-01,2024-05-03,295,36.5,51.5,0,2023-01-01,overheating phase unbalance loose jumper/bushing,29.5,70.5,High,20.252,85.714,0
+DTR-027,TPWODL,Div-1,Circle-C,SubDiv-2,Feeder-11,150,15,2014-11-26,2024-07-09,108,37.0,49.0,5,2023-01-01,oil seepage frequent tripping phase unbalance,54.5,45.5,Moderate,20.673,84.274,0
+DTR-028,TPCODL,Div-1,Circle-B,SubDiv-1,Feeder-1,315,5,2013-07-30,2023-12-12,135,41.0,45.8,1,2023-01-01,phase unbalance,19.1,80.9,Moderate,22.458,87.859,0
+DTR-029,TPCODL,Div-3,Circle-E,SubDiv-3,Feeder-13,250,23,2012-12-22,2024-03-08,302,26.9,41.9,7,2023-01-01,oil seepage frequent tripping overheating phase unbalance,69.9,30.1,High,21.042,85.714,1
+DTR-030,TPNODL,Div-1,Circle-D,SubDiv-2,Feeder-4,250,12,2019-07-14,2024-08-27,270,30.7,45.7,4,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,49.3,50.7,High,21.777,85.289,0
+DTR-031,TPCODL,Div-3,Circle-D,SubDiv-1,Feeder-15,315,20,2020-01-09,2023-09-03,265,28.5,38.5,6,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,49.1,50.9,Moderate,20.03,87.792,0
+DTR-032,TPSODL,Div-4,Circle-E,SubDiv-1,Feeder-16,250,15,2021-11-22,2023-03-09,135,35.8,40.3,6,2023-01-01,oil seepage frequent tripping,41.8,58.2,High,21.055,85.815,0
+DTR-033,TPWODL,Div-1,Circle-B,SubDiv-2,Feeder-4,315,25,2020-05-08,2023-05-20,350,27.5,41.7,10,2023-01-01,oil seepage frequent tripping overheating LT fuse blow loose jumper/bushing,64.9,35.1,High,20.907,86.832,1
+DTR-034,TPCODL,Div-1,Circle-E,SubDiv-2,Feeder-5,250,4,2023-02-02,2024-02-24,205,30.8,37.5,0,2023-01-01,LT fuse blow,21.4,78.6,Moderate,21.731,86.746,0
+DTR-035,TPNODL,Div-1,Circle-B,SubDiv-1,Feeder-18,250,20,2018-12-10,2024-03-27,288,29.6,44.6,6,2023-01-01,oil seepage frequent tripping overheating phase unbalance LT fuse blow,61.0,39.0,High,22.22,87.79,1
+DTR-036,TPWODL,Div-3,Circle-A,SubDiv-1,Feeder-8,150,18,2011-02-16,2023-01-02,120,33.9,41.4,5,2023-01-01,oil seepage frequent tripping loose jumper/bushing,53.4,46.6,Sparse,20.794,87.165,0
+DTR-037,TPWODL,Div-4,Circle-A,SubDiv-3,Feeder-8,150,9,2022-05-26,2023-02-22,72,28.2,36.4,5,2023-01-01,oil seepage frequent tripping phase unbalance,40.4,59.6,High,20.817,86.16,0
+DTR-038,TPCODL,Div-4,Circle-C,SubDiv-3,Feeder-9,100,3,2013-06-08,2024-05-07,125,33.7,43.9,1,2023-01-01,overheating LT fuse blow,26.7,73.3,High,20.834,87.988,0
+DTR-039,TPSODL,Div-1,Circle-D,SubDiv-2,Feeder-14,200,11,2020-01-19,2024-09-18,132,35.9,41.7,4,2023-01-01,oil seepage frequent tripping phase unbalance,44.7,55.3,Moderate,22.911,85.617,0
+DTR-040,TPCODL,Div-5,Circle-D,SubDiv-2,Feeder-2,150,17,2015-06-05,2024-07-06,148,37.2,46.1,7,2023-01-01,oil seepage frequent tripping loose jumper/bushing,59.4,40.6,Moderate,21.89,87.197,0
+DTR-041,TPNODL,Div-5,Circle-A,SubDiv-3,Feeder-14,100,8,2024-11-18,2024-10-28,81,24.3,37.3,4,2023-01-01,oil seepage frequent tripping phase unbalance,39.4,60.6,High,21.417,85.827,0
+DTR-042,TPWODL,Div-5,Circle-E,SubDiv-3,Feeder-5,100,9,2021-08-03,2024-09-15,67,37.8,43.5,1,2023-01-01,"No issues detected, routine service",26.3,73.7,High,20.446,86.154,0
+DTR-043,TPSODL,Div-4,Circle-C,SubDiv-1,Feeder-8,315,13,2013-07-03,2024-07-20,110,36.9,43.2,5,2023-01-01,oil seepage frequent tripping loose jumper/bushing,42.2,57.8,High,20.111,86.009,0
+DTR-044,TPCODL,Div-4,Circle-A,SubDiv-3,Feeder-15,100,24,2012-02-29,2024-09-27,137,23.5,38.5,8,2023-01-01,oil seepage frequent tripping overheating,77.8,22.2,High,22.578,85.52,1
+DTR-045,TPSODL,Div-5,Circle-A,SubDiv-3,Feeder-3,150,21,2020-04-07,2023-07-29,82,23.8,35.2,4,2023-01-01,oil seepage frequent tripping loose jumper/bushing,42.5,57.5,Moderate,20.88,85.499,0
+DTR-046,TPSODL,Div-5,Circle-B,SubDiv-1,Feeder-6,100,20,2023-01-23,2024-03-28,56,40.3,43.5,7,2023-01-01,oil seepage frequent tripping phase unbalance,41.3,58.7,High,20.863,86.186,0
+DTR-047,TPNODL,Div-5,Circle-C,SubDiv-3,Feeder-14,200,15,2022-09-05,2023-05-26,144,31.7,37.7,7,2023-01-01,oil seepage frequent tripping,53.2,46.8,Moderate,21.187,84.032,0
+DTR-048,TPCODL,Div-5,Circle-D,SubDiv-2,Feeder-8,315,12,2013-04-14,2023-05-19,183,37.1,46.7,3,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,31.1,68.9,High,21.739,86.929,0
+DTR-049,TPNODL,Div-3,Circle-D,SubDiv-1,Feeder-7,150,18,2023-02-23,2023-09-25,128,27.5,34.3,7,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,49.7,50.3,High,20.226,87.017,0
+DTR-050,TPSODL,Div-5,Circle-C,SubDiv-1,Feeder-13,100,9,2018-01-18,2023-11-28,104,35.4,48.7,3,2023-01-01,oil seepage frequent tripping,35.4,64.6,High,22.746,84.885,0
+DTR-051,TPSODL,Div-3,Circle-D,SubDiv-1,Feeder-5,100,2,2014-07-26,2023-12-26,41,39.7,41.0,1,2023-01-01,LT fuse blow,25.7,74.3,High,22.18,87.542,0
+DTR-052,TPSODL,Div-5,Circle-D,SubDiv-2,Feeder-2,200,7,2016-08-25,2024-11-24,248,24.0,39.0,5,2023-01-01,oil seepage frequent tripping overheating phase unbalance,42.9,57.1,High,22.847,87.297,0
+DTR-053,TPWODL,Div-5,Circle-A,SubDiv-1,Feeder-11,150,5,2021-10-21,2023-05-30,182,33.1,48.1,1,2023-01-01,overheating loose jumper/bushing,26.8,73.2,Moderate,20.434,84.52,0
+DTR-054,TPWODL,Div-1,Circle-A,SubDiv-1,Feeder-1,200,8,2018-10-31,2023-01-12,118,24.5,30.8,0,2023-01-01,phase unbalance,20.6,79.4,Moderate,21.512,87.782,0
+DTR-055,TPNODL,Div-4,Circle-A,SubDiv-1,Feeder-16,250,14,2020-04-16,2023-12-24,325,23.5,34.9,7,2023-01-01,oil seepage frequent tripping overheating,58.0,42.0,High,21.143,86.39,0
+DTR-056,TPSODL,Div-1,Circle-A,SubDiv-3,Feeder-18,150,14,2016-10-09,2023-06-16,100,31.1,38.3,2,2023-01-01,"No issues detected, routine service",33.6,66.4,High,21.423,84.365,0
+DTR-057,TPSODL,Div-1,Circle-C,SubDiv-1,Feeder-18,100,19,2024-05-07,2024-02-15,104,30.2,45.2,7,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow loose jumper/bushing,62.4,37.6,High,21.734,84.851,1
+DTR-058,TPWODL,Div-1,Circle-C,SubDiv-3,Feeder-12,100,25,2014-03-06,2023-06-15,77,33.2,45.1,10,2023-01-01,oil seepage frequent tripping phase unbalance,59.4,40.6,High,20.802,84.722,0
+DTR-059,TPNODL,Div-3,Circle-C,SubDiv-1,Feeder-6,150,19,2019-11-10,2023-02-20,168,41.4,50.8,8,2023-01-01,oil seepage frequent tripping overheating,57.0,43.0,High,22.331,86.27,0
+DTR-060,TPCODL,Div-2,Circle-B,SubDiv-3,Feeder-2,100,9,2016-08-24,2023-11-06,97,30.3,39.1,5,2023-01-01,oil seepage frequent tripping,46.0,54.0,High,22.001,84.182,0
+DTR-061,TPCODL,Div-1,Circle-B,SubDiv-2,Feeder-7,150,25,2013-10-31,2023-08-28,46,36.9,37.4,8,2023-01-01,oil seepage frequent tripping,41.9,58.1,High,21.191,86.968,0
+DTR-062,TPSODL,Div-1,Circle-C,SubDiv-3,Feeder-14,315,13,2020-08-22,2023-11-01,135,22.4,25.8,6,2023-01-01,oil seepage frequent tripping,36.1,63.9,Moderate,21.307,85.602,0
+DTR-063,TPNODL,Div-3,Circle-B,SubDiv-2,Feeder-6,100,17,2019-07-01,2024-01-23,51,37.5,42.1,4,2023-01-01,oil seepage frequent tripping,48.6,51.4,High,21.967,84.709,0
+DTR-064,TPSODL,Div-4,Circle-E,SubDiv-3,Feeder-15,315,21,2019-07-13,2024-03-31,394,34.5,46.0,5,2023-01-01,oil seepage frequent tripping overheating,63.8,36.2,High,20.223,85.847,1
+DTR-065,TPNODL,Div-3,Circle-A,SubDiv-3,Feeder-3,315,20,2017-08-09,2023-12-04,287,37.8,52.7,7,2023-01-01,oil seepage frequent tripping phase unbalance,61.5,38.5,High,22.873,85.802,1
+DTR-066,TPNODL,Div-1,Circle-E,SubDiv-3,Feeder-6,100,8,2020-08-12,2024-12-24,88,34.2,43.4,3,2023-01-01,oil seepage frequent tripping LT fuse blow,39.1,60.9,Moderate,21.004,85.319,0
+DTR-067,TPSODL,Div-3,Circle-C,SubDiv-3,Feeder-20,150,11,2011-03-23,2024-04-29,196,28.2,43.2,5,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,59.0,41.0,High,20.985,84.511,0
+DTR-068,TPCODL,Div-4,Circle-E,SubDiv-2,Feeder-1,200,10,2012-09-14,2023-06-06,268,31.7,45.0,3,2023-01-01,oil seepage frequent tripping overheating,50.3,49.7,High,22.216,86.106,0
+DTR-069,TPWODL,Div-5,Circle-D,SubDiv-1,Feeder-6,150,23,2021-07-26,2024-08-13,72,30.8,35.7,6,2023-01-01,oil seepage frequent tripping phase unbalance,50.4,49.6,Moderate,20.718,87.862,0
+DTR-070,TPWODL,Div-3,Circle-E,SubDiv-2,Feeder-15,200,25,2015-09-23,2024-01-21,272,38.3,53.3,7,2023-01-01,oil seepage frequent tripping overheating phase unbalance,76.4,23.6,High,22.134,86.064,1
+DTR-071,TPCODL,Div-2,Circle-C,SubDiv-2,Feeder-17,150,14,2011-05-18,2024-10-26,180,39.7,54.7,6,2023-01-01,oil seepage frequent tripping overheating,63.0,37.0,High,20.085,87.723,1
+DTR-072,TPNODL,Div-2,Circle-B,SubDiv-1,Feeder-10,250,23,2022-06-19,2024-07-07,205,34.3,48.2,5,2023-01-01,oil seepage frequent tripping LT fuse blow,54.0,46.0,High,20.334,85.152,0
+DTR-073,TPCODL,Div-2,Circle-D,SubDiv-3,Feeder-20,250,3,2011-08-31,2024-10-22,240,22.3,34.0,0,2023-01-01,phase unbalance,26.4,73.6,High,20.562,86.673,0
+DTR-074,TPNODL,Div-1,Circle-E,SubDiv-3,Feeder-17,315,18,2010-04-22,2024-09-29,110,29.7,32.6,3,2023-01-01,oil seepage frequent tripping,30.0,70.0,Moderate,21.746,87.027,0
+DTR-075,TPNODL,Div-5,Circle-C,SubDiv-3,Feeder-6,250,23,2017-03-06,2023-05-14,112,36.3,46.1,5,2023-01-01,oil seepage frequent tripping,46.2,53.8,Moderate,21.546,87.956,0
+DTR-076,TPNODL,Div-1,Circle-B,SubDiv-2,Feeder-12,100,21,2014-12-24,2023-04-01,70,39.8,50.6,7,2023-01-01,oil seepage frequent tripping,50.5,49.5,High,20.8,84.33,0
+DTR-077,TPSODL,Div-5,Circle-B,SubDiv-3,Feeder-10,200,4,2011-03-15,2024-04-27,128,34.1,41.0,2,2023-01-01,loose jumper/bushing,39.5,60.5,High,20.824,87.92,0
+DTR-078,TPCODL,Div-4,Circle-C,SubDiv-3,Feeder-6,100,5,2022-09-24,2024-05-10,78,24.5,31.2,2,2023-01-01,LT fuse blow,28.9,71.1,Moderate,21.113,85.776,0
+DTR-079,TPWODL,Div-5,Circle-C,SubDiv-2,Feeder-11,200,8,2024-05-28,2023-01-19,100,32.4,42.5,0,2023-01-01,"No issues detected, routine service",20.8,79.2,Moderate,22.749,85.965,0
+DTR-080,TPCODL,Div-4,Circle-B,SubDiv-3,Feeder-15,100,22,2024-07-06,2024-12-21,103,36.2,49.1,7,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,58.0,42.0,High,22.381,86.035,0
+DTR-081,TPWODL,Div-2,Circle-B,SubDiv-2,Feeder-1,200,18,2018-08-01,2023-12-08,276,24.6,39.6,4,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,76.7,23.3,High,22.47,84.295,1
+DTR-082,TPCODL,Div-4,Circle-D,SubDiv-3,Feeder-17,200,5,2023-03-03,2024-07-23,200,25.6,40.6,3,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,32.7,67.3,Moderate,20.486,87.739,0
+DTR-083,TPNODL,Div-1,Circle-C,SubDiv-1,Feeder-18,200,5,2019-05-17,2024-03-24,80,34.8,40.5,3,2023-01-01,oil seepage frequent tripping,25.8,74.2,High,21.691,87.301,0
+DTR-084,TPCODL,Div-5,Circle-C,SubDiv-3,Feeder-7,315,14,2019-04-09,2023-01-23,403,32.9,47.9,5,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,60.1,39.9,Moderate,20.18,85.758,1
+DTR-085,TPWODL,Div-3,Circle-E,SubDiv-1,Feeder-11,200,24,2024-10-26,2023-09-10,148,37.2,46.2,5,2023-01-01,oil seepage frequent tripping,56.4,43.6,Moderate,20.871,85.537,0
+DTR-086,TPWODL,Div-2,Circle-C,SubDiv-3,Feeder-11,150,25,2012-05-22,2024-12-28,122,39.6,49.3,6,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,63.4,36.6,High,20.152,85.98,1
+DTR-087,TPSODL,Div-3,Circle-E,SubDiv-1,Feeder-4,250,5,2023-03-28,2024-06-15,285,29.3,42.0,4,2023-01-01,oil seepage frequent tripping overheating,46.4,53.6,High,21.65,87.301,0
+DTR-088,TPCODL,Div-2,Circle-A,SubDiv-2,Feeder-12,200,18,2024-01-31,2024-07-05,104,32.2,38.4,3,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,44.5,55.5,Moderate,22.679,84.559,0
+DTR-089,TPNODL,Div-2,Circle-D,SubDiv-3,Feeder-10,315,11,2017-08-11,2024-01-08,265,33.3,43.1,1,2023-01-01,loose jumper/bushing,25.7,74.3,High,22.176,86.752,0
+DTR-090,TPSODL,Div-3,Circle-E,SubDiv-3,Feeder-8,100,19,2017-03-16,2024-01-18,109,37.5,49.4,5,2023-01-01,oil seepage frequent tripping LT fuse blow,60.5,39.5,Sparse,20.454,86.762,1
+DTR-091,TPSODL,Div-1,Circle-B,SubDiv-3,Feeder-7,315,11,2024-12-20,2023-12-16,224,41.1,49.2,5,2023-01-01,oil seepage frequent tripping,40.9,59.1,High,22.08,86.44,0
+DTR-092,TPWODL,Div-3,Circle-E,SubDiv-2,Feeder-8,200,25,2014-05-03,2023-06-01,216,28.3,39.7,8,2023-01-01,oil seepage frequent tripping,63.9,36.1,High,21.035,87.092,1
+DTR-093,TPCODL,Div-3,Circle-A,SubDiv-2,Feeder-15,200,24,2017-03-09,2023-05-28,178,40.7,53.3,6,2023-01-01,oil seepage frequent tripping LT fuse blow,54.6,45.4,Moderate,20.677,84.931,0
+DTR-094,TPNODL,Div-4,Circle-A,SubDiv-3,Feeder-5,100,18,2024-08-31,2023-04-26,102,39.6,51.6,5,2023-01-01,oil seepage frequent tripping phase unbalance,61.7,38.3,Moderate,21.957,84.929,1
+DTR-095,TPCODL,Div-2,Circle-D,SubDiv-1,Feeder-2,250,16,2012-10-17,2024-06-30,315,27.8,38.3,5,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,69.0,31.0,High,21.63,85.976,1
+DTR-096,TPSODL,Div-3,Circle-B,SubDiv-1,Feeder-11,150,24,2016-11-18,2023-07-07,75,36.7,45.6,9,2023-01-01,oil seepage frequent tripping phase unbalance,45.9,54.1,High,21.283,85.312,0
+DTR-097,TPCODL,Div-2,Circle-B,SubDiv-2,Feeder-11,150,1,2013-11-29,2023-06-21,169,41.1,52.7,3,2023-01-01,oil seepage frequent tripping overheating,32.4,67.6,Sparse,20.92,85.622,0
+DTR-098,TPNODL,Div-1,Circle-C,SubDiv-2,Feeder-20,150,8,2024-05-11,2023-12-16,120,41.8,50.1,5,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow loose jumper/bushing,48.3,51.7,High,22.041,86.383,0
+DTR-099,TPSODL,Div-5,Circle-C,SubDiv-1,Feeder-19,100,2,2022-06-07,2024-10-21,52,32.7,35.6,3,2023-01-01,oil seepage frequent tripping,26.7,73.3,High,21.336,84.223,0
+DTR-100,TPSODL,Div-4,Circle-E,SubDiv-1,Feeder-18,250,22,2022-02-07,2024-06-11,185,38.3,49.6,9,2023-01-01,oil seepage frequent tripping,53.0,47.0,Moderate,22.683,87.945,0
+DTR-101,TPNODL,Div-4,Circle-B,SubDiv-1,Feeder-14,200,13,2016-09-23,2024-10-31,144,23.6,36.9,6,2023-01-01,oil seepage frequent tripping LT fuse blow,51.4,48.6,High,20.382,87.915,0
+DTR-102,TPCODL,Div-3,Circle-D,SubDiv-3,Feeder-18,250,18,2015-09-09,2023-06-17,202,25.1,31.7,4,2023-01-01,oil seepage frequent tripping,53.7,46.3,High,20.722,84.269,0
+DTR-103,TPSODL,Div-5,Circle-A,SubDiv-1,Feeder-2,250,15,2013-07-07,2023-06-08,312,23.1,38.1,5,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,66.3,33.7,High,22.455,84.948,1
+DTR-104,TPWODL,Div-4,Circle-C,SubDiv-2,Feeder-2,315,19,2023-03-13,2024-10-27,312,30.5,42.3,6,2023-01-01,oil seepage frequent tripping phase unbalance,62.1,37.9,High,20.448,85.506,1
+DTR-105,TPSODL,Div-2,Circle-B,SubDiv-2,Feeder-5,250,2,2018-06-08,2024-12-07,228,24.7,33.0,0,2023-01-01,"No issues detected, routine service",23.2,76.8,High,22.488,84.206,0
+DTR-106,TPCODL,Div-1,Circle-B,SubDiv-3,Feeder-18,150,16,2013-02-18,2024-10-24,94,40.2,44.9,4,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,52.6,47.4,Moderate,21.813,84.818,0
+DTR-107,TPNODL,Div-3,Circle-D,SubDiv-2,Feeder-18,200,10,2013-12-03,2024-01-10,170,24.0,39.0,4,2023-01-01,oil seepage frequent tripping phase unbalance,39.8,60.2,Moderate,22.592,86.965,0
+DTR-108,TPSODL,Div-3,Circle-B,SubDiv-1,Feeder-11,150,13,2018-07-19,2023-06-29,136,40.9,50.2,5,2023-01-01,oil seepage frequent tripping phase unbalance,50.3,49.7,Moderate,20.508,86.881,0
+DTR-109,TPCODL,Div-5,Circle-A,SubDiv-1,Feeder-2,100,14,2012-01-24,2024-04-05,37,25.0,26.6,5,2023-01-01,oil seepage frequent tripping,42.2,57.8,High,21.464,84.026,0
+DTR-110,TPCODL,Div-1,Circle-E,SubDiv-3,Feeder-9,315,10,2010-04-04,2024-08-16,328,38.1,53.1,1,2023-01-01,phase unbalance,28.8,71.2,Moderate,21.063,87.18,0
+DTR-111,TPSODL,Div-4,Circle-E,SubDiv-1,Feeder-8,200,22,2022-06-03,2023-02-28,278,35.0,47.0,8,2023-01-01,oil seepage frequent tripping overheating,81.6,18.4,Sparse,21.5,85.736,1
+DTR-112,TPCODL,Div-5,Circle-A,SubDiv-1,Feeder-7,315,16,2014-01-25,2024-11-05,331,27.6,40.6,3,2023-01-01,oil seepage frequent tripping LT fuse blow,55.9,44.1,Moderate,22.462,87.284,0
+DTR-113,TPNODL,Div-2,Circle-E,SubDiv-1,Feeder-19,250,22,2023-06-13,2023-08-31,282,24.8,39.8,5,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,73.4,26.6,High,21.022,87.076,1
+DTR-114,TPSODL,Div-3,Circle-A,SubDiv-3,Feeder-9,250,16,2013-06-03,2024-02-08,178,25.7,35.1,6,2023-01-01,oil seepage frequent tripping,50.4,49.6,Moderate,20.463,86.847,0
+DTR-115,TPSODL,Div-3,Circle-C,SubDiv-1,Feeder-3,100,10,2016-09-02,2024-07-09,41,23.7,27.9,5,2023-01-01,oil seepage frequent tripping,39.3,60.7,Moderate,21.794,85.298,0
+DTR-116,TPNODL,Div-4,Circle-D,SubDiv-1,Feeder-18,150,19,2017-10-25,2024-05-15,74,27.4,31.0,5,2023-01-01,oil seepage frequent tripping,46.9,53.1,Moderate,20.755,84.986,0
+DTR-117,TPWODL,Div-4,Circle-A,SubDiv-1,Feeder-10,100,13,2014-12-25,2024-03-28,118,28.6,41.1,6,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,53.4,46.6,Moderate,22.894,87.875,0
+DTR-118,TPSODL,Div-5,Circle-B,SubDiv-2,Feeder-13,200,13,2015-06-23,2024-11-11,104,41.9,44.9,6,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,48.2,51.8,High,22.494,84.277,0
+DTR-119,TPSODL,Div-4,Circle-B,SubDiv-3,Feeder-10,150,9,2019-11-18,2024-06-06,176,23.5,38.5,4,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,53.4,46.6,High,20.11,87.874,0
+DTR-120,TPCODL,Div-1,Circle-B,SubDiv-3,Feeder-12,150,21,2019-03-11,2024-02-16,152,34.9,49.9,7,2023-01-01,oil seepage frequent tripping phase unbalance,62.5,37.5,High,21.556,86.322,1
+DTR-121,TPSODL,Div-3,Circle-D,SubDiv-2,Feeder-19,315,5,2015-03-05,2023-01-18,132,30.3,40.0,0,2023-01-01,phase unbalance LT fuse blow,18.9,81.1,High,21.563,85.393,0
+DTR-122,TPSODL,Div-3,Circle-A,SubDiv-2,Feeder-2,100,1,2022-09-26,2024-04-18,104,25.3,40.3,0,2023-01-01,"No issues detected, routine service",19.8,80.2,High,22.393,86.519,0
+DTR-123,TPSODL,Div-4,Circle-A,SubDiv-3,Feeder-20,150,15,2018-11-19,2023-10-11,162,26.1,41.1,3,2023-01-01,oil seepage frequent tripping LT fuse blow,49.4,50.6,Moderate,20.342,86.683,0
+DTR-124,TPNODL,Div-5,Circle-D,SubDiv-3,Feeder-13,315,4,2015-03-21,2024-09-09,309,38.3,52.1,1,2023-01-01,phase unbalance,22.2,77.8,Moderate,20.351,85.493,0
+DTR-125,TPSODL,Div-4,Circle-E,SubDiv-1,Feeder-19,250,14,2012-10-14,2024-04-08,265,34.9,49.9,7,2023-01-01,oil seepage frequent tripping,54.6,45.4,High,22.597,87.807,0
+DTR-126,TPWODL,Div-4,Circle-E,SubDiv-3,Feeder-16,250,22,2017-05-17,2024-06-02,198,25.3,35.4,6,2023-01-01,oil seepage frequent tripping,55.7,44.3,Moderate,22.228,87.064,0
+DTR-127,TPCODL,Div-5,Circle-A,SubDiv-2,Feeder-18,200,18,2022-05-04,2023-01-31,218,32.9,47.9,4,2023-01-01,oil seepage frequent tripping phase unbalance,54.8,45.2,Moderate,20.788,87.449,0
+DTR-128,TPCODL,Div-2,Circle-B,SubDiv-3,Feeder-19,200,23,2019-02-26,2023-11-09,196,37.7,52.6,5,2023-01-01,oil seepage frequent tripping,68.9,31.1,Moderate,20.878,86.291,1
+DTR-129,TPCODL,Div-2,Circle-D,SubDiv-1,Feeder-9,150,23,2022-12-28,2023-07-02,162,38.6,53.6,8,2023-01-01,oil seepage frequent tripping,60.7,39.3,High,21.901,87.521,1
+DTR-130,TPNODL,Div-3,Circle-D,SubDiv-2,Feeder-11,315,1,2023-01-12,2024-09-10,126,41.4,47.5,0,2023-01-01,phase unbalance LT fuse blow,20.2,79.8,High,21.484,85.291,0
+DTR-131,TPWODL,Div-5,Circle-D,SubDiv-2,Feeder-2,100,4,2019-05-24,2024-09-02,32,40.6,41.0,2,2023-01-01,LT fuse blow,37.9,62.1,Moderate,21.95,84.636,0
+DTR-132,TPNODL,Div-1,Circle-C,SubDiv-2,Feeder-3,200,22,2023-07-23,2023-05-01,148,28.1,39.0,6,2023-01-01,oil seepage frequent tripping,52.6,47.4,Moderate,21.781,86.078,0
+DTR-133,TPCODL,Div-3,Circle-A,SubDiv-2,Feeder-5,250,3,2013-06-08,2023-03-07,298,24.1,37.1,1,2023-01-01,overheating LT fuse blow,20.4,79.6,Moderate,20.429,86.122,0
+DTR-134,TPWODL,Div-4,Circle-C,SubDiv-3,Feeder-7,150,14,2019-03-29,2023-11-19,81,39.9,42.8,2,2023-01-01,loose jumper/bushing,37.9,62.1,Moderate,20.831,84.337,0
+DTR-135,TPNODL,Div-1,Circle-C,SubDiv-1,Feeder-17,315,17,2012-10-30,2023-10-13,318,37.7,52.7,4,2023-01-01,oil seepage frequent tripping,63.1,36.9,High,22.933,87.948,1
+DTR-136,TPWODL,Div-4,Circle-E,SubDiv-2,Feeder-12,315,22,2012-08-04,2023-12-10,438,23.5,38.5,5,2023-01-01,oil seepage frequent tripping overheating,76.5,23.5,High,21.886,86.004,1
+DTR-137,TPSODL,Div-1,Circle-E,SubDiv-3,Feeder-20,150,9,2011-04-03,2023-02-27,196,41.5,53.8,3,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,50.7,49.3,Moderate,22.096,86.92,0
+DTR-138,TPCODL,Div-2,Circle-A,SubDiv-2,Feeder-4,250,20,2019-02-18,2023-08-14,280,36.8,46.4,5,2023-01-01,oil seepage frequent tripping overheating phase unbalance loose jumper/bushing,58.9,41.1,High,22.162,84.668,0
+DTR-139,TPNODL,Div-1,Circle-A,SubDiv-2,Feeder-14,200,17,2010-12-16,2024-06-03,186,23.5,34.2,5,2023-01-01,oil seepage frequent tripping LT fuse blow,49.4,50.6,Moderate,22.683,86.696,0
+DTR-140,TPCODL,Div-1,Circle-A,SubDiv-1,Feeder-2,250,12,2015-09-29,2023-04-20,330,39.1,54.1,5,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,60.4,39.6,High,21.715,84.478,1
+DTR-141,TPCODL,Div-2,Circle-B,SubDiv-3,Feeder-2,250,3,2023-02-26,2024-09-24,288,28.2,37.9,2,2023-01-01,overheating,35.0,65.0,High,21.392,86.367,0
+DTR-142,TPWODL,Div-5,Circle-B,SubDiv-1,Feeder-1,250,1,2013-06-30,2023-09-10,305,39.5,54.5,0,2023-01-01,overheating phase unbalance,30.9,69.1,Moderate,22.949,85.679,0
+DTR-143,TPWODL,Div-3,Circle-A,SubDiv-1,Feeder-8,315,14,2020-07-06,2023-09-29,432,23.7,36.1,4,2023-01-01,oil seepage frequent tripping overheating phase unbalance,67.6,32.4,Moderate,20.392,85.167,1
+DTR-144,TPSODL,Div-3,Circle-C,SubDiv-2,Feeder-9,150,3,2024-02-25,2023-04-10,172,24.2,34.1,2,2023-01-01,overheating,29.7,70.3,Moderate,20.925,85.06,0
+DTR-145,TPWODL,Div-3,Circle-E,SubDiv-1,Feeder-7,200,5,2011-05-15,2023-07-01,138,32.3,42.4,2,2023-01-01,phase unbalance loose jumper/bushing,28.6,71.4,High,21.65,84.379,0
+DTR-146,TPWODL,Div-1,Circle-A,SubDiv-1,Feeder-8,150,7,2022-05-10,2023-09-29,148,34.9,47.6,2,2023-01-01,phase unbalance loose jumper/bushing,43.4,56.6,Moderate,22.428,84.368,0
+DTR-147,TPNODL,Div-1,Circle-A,SubDiv-2,Feeder-2,150,19,2016-06-30,2024-06-12,128,29.7,39.2,6,2023-01-01,oil seepage frequent tripping,51.5,48.5,Moderate,21.858,84.983,0
+DTR-148,TPSODL,Div-5,Circle-D,SubDiv-1,Feeder-3,200,13,2012-01-22,2023-05-26,254,32.5,47.5,6,2023-01-01,oil seepage frequent tripping overheating phase unbalance LT fuse blow,58.5,41.5,High,21.454,87.651,0
+DTR-149,TPSODL,Div-3,Circle-B,SubDiv-1,Feeder-11,315,8,2010-06-10,2024-08-14,192,38.2,45.2,2,2023-01-01,phase unbalance LT fuse blow loose jumper/bushing,41.0,59.0,Moderate,20.8,87.265,0
+DTR-150,TPCODL,Div-2,Circle-E,SubDiv-2,Feeder-12,150,6,2013-07-19,2023-08-21,167,29.2,43.4,2,2023-01-01,overheating phase unbalance,36.0,64.0,Moderate,22.645,85.969,0
+DTR-151,TPSODL,Div-1,Circle-A,SubDiv-1,Feeder-8,315,8,2010-04-20,2023-12-15,208,34.3,45.3,2,2023-01-01,phase unbalance LT fuse blow loose jumper/bushing,39.6,60.4,Moderate,21.76,87.669,0
+DTR-152,TPNODL,Div-1,Circle-C,SubDiv-3,Feeder-13,315,4,2015-01-18,2023-08-24,432,36.6,51.6,3,2023-01-01,oil seepage frequent tripping overheating phase unbalance loose jumper/bushing,39.3,60.7,High,22.361,84.893,0
+DTR-153,TPWODL,Div-4,Circle-C,SubDiv-3,Feeder-10,150,6,2020-12-06,2024-11-23,201,29.8,44.8,4,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,43.2,56.8,Moderate,21.697,87.747,0
+DTR-154,TPCODL,Div-2,Circle-C,SubDiv-2,Feeder-6,100,23,2020-01-19,2024-06-16,67,22.2,27.3,5,2023-01-01,oil seepage frequent tripping LT fuse blow,50.7,49.3,Moderate,21.259,84.665,0
+DTR-155,TPSODL,Div-3,Circle-E,SubDiv-2,Feeder-4,250,19,2019-10-07,2024-05-16,120,23.5,32.7,6,2023-01-01,oil seepage frequent tripping,51.1,48.9,High,20.483,84.3,0
+DTR-156,TPCODL,Div-3,Circle-E,SubDiv-3,Feeder-16,100,14,2024-02-19,2023-05-01,128,25.1,36.5,4,2023-01-01,oil seepage frequent tripping overheating phase unbalance,54.6,45.4,High,21.982,85.19,0
+DTR-157,TPSODL,Div-5,Circle-E,SubDiv-2,Feeder-5,100,12,2010-01-21,2023-03-05,121,34.5,48.8,2,2023-01-01,overheating,48.4,51.6,Moderate,20.925,85.59,0
+DTR-158,TPNODL,Div-1,Circle-E,SubDiv-2,Feeder-6,200,13,2015-07-17,2023-11-22,118,31.3,35.6,4,2023-01-01,oil seepage frequent tripping,48.1,51.9,Moderate,22.425,85.656,0
+DTR-159,TPWODL,Div-5,Circle-A,SubDiv-2,Feeder-17,250,18,2020-04-21,2024-11-14,232,26.7,35.8,7,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,50.4,49.6,High,22.033,86.481,0
+DTR-160,TPSODL,Div-2,Circle-B,SubDiv-1,Feeder-7,150,2,2016-05-08,2024-12-22,117,41.9,52.5,3,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,29.4,70.6,Moderate,21.192,85.305,0
+DTR-161,TPSODL,Div-1,Circle-E,SubDiv-3,Feeder-17,250,4,2016-03-20,2023-04-19,238,37.2,52.2,0,2023-01-01,"No issues detected, routine service",26.9,73.1,Moderate,21.233,85.532,0
+DTR-162,TPSODL,Div-1,Circle-B,SubDiv-2,Feeder-13,150,20,2019-02-17,2024-05-21,51,39.8,42.2,5,2023-01-01,oil seepage frequent tripping,47.2,52.8,Moderate,22.381,85.244,0
+DTR-163,TPCODL,Div-2,Circle-B,SubDiv-2,Feeder-15,200,9,2020-12-06,2024-03-17,80,30.8,39.7,4,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow loose jumper/bushing,40.6,59.4,High,20.477,85.244,0
+DTR-164,TPWODL,Div-5,Circle-E,SubDiv-1,Feeder-6,150,7,2022-07-21,2023-07-02,120,40.4,52.0,2,2023-01-01,"No issues detected, routine service",35.8,64.2,High,20.726,85.955,0
+DTR-165,TPSODL,Div-5,Circle-E,SubDiv-2,Feeder-12,150,9,2021-03-26,2024-05-17,92,29.7,33.6,5,2023-01-01,oil seepage frequent tripping phase unbalance,47.8,52.2,Moderate,21.955,86.053,0
+DTR-166,TPCODL,Div-4,Circle-B,SubDiv-3,Feeder-6,315,1,2013-05-10,2024-03-20,422,36.3,51.3,1,2023-01-01,overheating,23.3,76.7,High,22.032,87.297,0
+DTR-167,TPCODL,Div-1,Circle-E,SubDiv-3,Feeder-12,315,21,2018-11-27,2023-07-26,331,31.6,42.6,7,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,66.6,33.4,High,20.896,84.6,1
+DTR-168,TPCODL,Div-5,Circle-D,SubDiv-3,Feeder-11,150,24,2010-05-20,2023-12-30,94,40.1,46.7,5,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,50.9,49.1,High,22.059,86.553,0
+DTR-169,TPNODL,Div-5,Circle-C,SubDiv-1,Feeder-18,150,10,2011-06-19,2023-04-04,87,38.2,47.8,2,2023-01-01,phase unbalance LT fuse blow,41.3,58.7,Moderate,22.614,85.682,0
+DTR-170,TPNODL,Div-3,Circle-E,SubDiv-2,Feeder-15,100,16,2010-10-22,2024-04-08,94,34.4,45.4,4,2023-01-01,oil seepage frequent tripping LT fuse blow,49.8,50.2,Moderate,22.563,84.549,0
+DTR-171,TPSODL,Div-5,Circle-D,SubDiv-1,Feeder-11,150,25,2011-03-19,2023-08-31,208,28.3,40.6,9,2023-01-01,oil seepage frequent tripping overheating LT fuse blow,84.7,15.3,High,22.291,84.352,1
+DTR-172,TPSODL,Div-4,Circle-D,SubDiv-2,Feeder-13,100,2,2018-01-03,2024-06-17,135,39.8,54.8,3,2023-01-01,oil seepage frequent tripping overheating,32.8,67.2,High,21.033,84.516,0
+DTR-173,TPNODL,Div-2,Circle-A,SubDiv-1,Feeder-10,200,15,2020-12-01,2024-03-11,134,39.8,52.8,5,2023-01-01,oil seepage frequent tripping phase unbalance,43.2,56.8,Moderate,22.436,84.076,0
+DTR-174,TPWODL,Div-2,Circle-A,SubDiv-3,Feeder-17,150,4,2015-07-02,2024-04-19,51,39.5,41.1,3,2023-01-01,oil seepage frequent tripping phase unbalance,31.1,68.9,Moderate,20.145,84.463,0
+DTR-175,TPCODL,Div-5,Circle-C,SubDiv-2,Feeder-5,150,23,2020-04-14,2023-01-07,114,24.0,33.3,9,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,49.3,50.7,Moderate,20.353,84.456,0
+DTR-176,TPWODL,Div-5,Circle-B,SubDiv-2,Feeder-17,150,12,2020-07-20,2023-08-04,51,31.9,33.1,4,2023-01-01,oil seepage frequent tripping,34.9,65.1,High,22.007,84.597,0
+DTR-177,TPCODL,Div-1,Circle-C,SubDiv-3,Feeder-8,250,10,2013-12-17,2023-02-06,298,39.5,54.5,3,2023-01-01,oil seepage frequent tripping overheating phase unbalance,47.6,52.4,Moderate,20.138,87.408,0
+DTR-178,TPWODL,Div-3,Circle-C,SubDiv-2,Feeder-20,200,24,2011-05-25,2024-08-17,100,30.0,40.6,7,2023-01-01,oil seepage frequent tripping phase unbalance,50.5,49.5,High,20.5,84.53,0
+DTR-179,TPWODL,Div-1,Circle-D,SubDiv-3,Feeder-16,315,22,2016-07-28,2024-03-22,365,34.2,49.2,6,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,73.4,26.6,Moderate,21.965,84.049,1
+DTR-180,TPWODL,Div-3,Circle-E,SubDiv-3,Feeder-20,100,14,2019-12-04,2023-07-01,68,35.5,42.5,6,2023-01-01,oil seepage frequent tripping phase unbalance,42.0,58.0,High,21.408,85.983,0
+DTR-181,TPSODL,Div-3,Circle-B,SubDiv-2,Feeder-9,100,17,2013-05-04,2024-04-14,74,26.7,35.2,7,2023-01-01,oil seepage frequent tripping LT fuse blow,48.7,51.3,Moderate,21.96,84.411,0
+DTR-182,TPCODL,Div-1,Circle-E,SubDiv-3,Feeder-10,315,18,2013-02-07,2024-05-05,425,29.3,41.0,5,2023-01-01,oil seepage frequent tripping overheating phase unbalance,63.4,36.6,High,21.09,85.81,1
+DTR-183,TPWODL,Div-1,Circle-C,SubDiv-2,Feeder-10,315,17,2015-08-11,2023-03-19,406,31.8,46.8,7,2023-01-01,oil seepage frequent tripping overheating,68.4,31.6,High,21.371,87.126,1
+DTR-184,TPCODL,Div-4,Circle-A,SubDiv-3,Feeder-19,100,25,2023-05-18,2023-11-30,95,32.1,47.1,6,2023-01-01,oil seepage frequent tripping loose jumper/bushing,58.9,41.1,High,21.525,87.685,0
+DTR-185,TPWODL,Div-2,Circle-A,SubDiv-2,Feeder-20,315,11,2017-07-24,2023-10-08,435,40.3,55.3,4,2023-01-01,oil seepage frequent tripping overheating,57.8,42.2,Moderate,21.808,87.546,0
+DTR-186,TPNODL,Div-5,Circle-B,SubDiv-1,Feeder-7,315,23,2014-05-11,2023-09-10,328,41.6,55.6,6,2023-01-01,oil seepage frequent tripping,67.2,32.8,Moderate,21.441,86.283,1
+DTR-187,TPSODL,Div-5,Circle-C,SubDiv-2,Feeder-1,315,4,2010-05-19,2023-04-17,328,26.0,41.0,1,2023-01-01,phase unbalance,25.7,74.3,Moderate,20.612,86.165,0
+DTR-188,TPSODL,Div-1,Circle-E,SubDiv-3,Feeder-18,150,24,2019-09-15,2023-10-11,129,37.9,50.2,5,2023-01-01,oil seepage frequent tripping phase unbalance loose jumper/bushing,55.6,44.4,Moderate,21.656,84.052,0
+DTR-189,TPSODL,Div-2,Circle-C,SubDiv-3,Feeder-18,315,7,2021-08-22,2024-12-04,195,25.5,34.8,1,2023-01-01,phase unbalance LT fuse blow,31.6,68.4,Sparse,20.793,84.644,0
+DTR-190,TPCODL,Div-3,Circle-D,SubDiv-3,Feeder-5,100,5,2023-12-06,2024-03-11,115,34.5,49.5,2,2023-01-01,overheating,31.7,68.3,Moderate,20.66,84.735,0
+DTR-191,TPWODL,Div-4,Circle-E,SubDiv-3,Feeder-13,100,12,2013-04-26,2023-06-05,67,29.2,34.4,6,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,50.9,49.1,Moderate,22.007,85.783,0
+DTR-192,TPWODL,Div-1,Circle-C,SubDiv-2,Feeder-4,250,9,2018-02-07,2023-07-26,325,38.4,52.7,5,2023-01-01,oil seepage frequent tripping overheating loose jumper/bushing,59.1,40.9,Moderate,22.845,84.67,0
+DTR-193,TPCODL,Div-1,Circle-B,SubDiv-3,Feeder-7,250,4,2013-01-31,2024-08-27,318,36.8,51.4,0,2023-01-01,overheating phase unbalance,30.1,69.9,Moderate,20.163,87.177,0
+DTR-194,TPWODL,Div-3,Circle-D,SubDiv-2,Feeder-15,250,14,2014-09-30,2023-10-12,108,22.1,29.5,2,2023-01-01,phase unbalance,32.6,67.4,Moderate,20.318,87.148,0
+DTR-195,TPCODL,Div-3,Circle-D,SubDiv-2,Feeder-13,100,16,2012-05-06,2023-06-10,112,37.9,52.9,5,2023-01-01,oil seepage frequent tripping overheating phase unbalance,65.2,34.8,High,22.188,85.493,1
+DTR-196,TPWODL,Div-1,Circle-A,SubDiv-1,Feeder-19,315,13,2018-01-21,2024-11-22,202,37.0,48.7,4,2023-01-01,oil seepage frequent tripping LT fuse blow loose jumper/bushing,39.9,60.1,Sparse,21.851,85.011,0
+DTR-197,TPCODL,Div-5,Circle-D,SubDiv-3,Feeder-18,100,10,2020-01-28,2023-07-03,52,33.6,44.4,3,2023-01-01,oil seepage frequent tripping,36.8,63.2,High,20.953,85.803,0
+DTR-198,TPNODL,Div-5,Circle-B,SubDiv-3,Feeder-19,200,11,2024-05-18,2023-05-04,128,37.7,47.5,4,2023-01-01,oil seepage frequent tripping,44.0,56.0,High,21.336,87.099,0
+DTR-199,TPCODL,Div-2,Circle-E,SubDiv-1,Feeder-9,150,18,2012-12-12,2024-06-19,148,36.5,51.5,8,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow,63.0,37.0,Moderate,20.11,85.042,1
+DTR-200,TPSODL,Div-2,Circle-C,SubDiv-2,Feeder-8,315,24,2022-11-09,2023-04-08,268,23.8,32.6,5,2023-01-01,oil seepage frequent tripping phase unbalance LT fuse blow loose jumper/bushing,54.2,45.8,Moderate,21.542,85.785,0
