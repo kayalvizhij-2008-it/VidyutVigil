@@ -155,48 +155,8 @@ async def health():
                           model={"description": "Backend & ML pipeline active"})
 
 
-# ── DTR listing ──
-@router.get("/dtrs", response_model=List[DTRResponse])
-async def list_dtrs(db: Session = Depends(get_db)):
-    records = db.query(DTRMaster).all()
-    results = []
-    for r in records:
-        p_fail = float(r.risk_score_30d or 0) / 100.0
-        nlp_tags = _extract_nlp_tags(r.maintenance_notes)
-        action = _recommend_action(p_fail, nlp_tags)
-        ev = _expected_net_value(p_fail, action)
-        results.append(DTRResponse(
-            dtr_id=r.dtr_id, division=_division_label(r), circle=r.circle,
-            sub_division=r.sub_division, feeder=r.feeder,
-            capacity_kva=r.capacity_kva, age_years=r.age_years,
-            installation_date=r.installation_date, last_inspection_date=r.last_inspection_date,
-            feeder_load_kw=r.feeder_load_kw, ambient_temp_c=r.ambient_temp_c,
-            oil_temp_c=r.oil_temp_c, past_fault_count=r.past_fault_count,
-            last_fault_date=r.last_fault_date, maintenance_notes=r.maintenance_notes,
-            risk_score_30d=r.risk_score_30d, health_index=r.health_index,
-            data_confidence=r.data_confidence, latitude=r.latitude, longitude=r.longitude,
-            data_confidence_badge=r.data_confidence or 'Moderate',
-            observability=_observability_label(r.data_confidence or "Moderate"),
-            failure_probability=p_fail,
-            health_score=int(r.health_index or 50),
-            anomaly_score=0.0,
-            nlp_tags=nlp_tags,
-            shap_drivers=_shap_for(r, p_fail),
-            recommended_actions=[action],
-            recommendation=action if p_fail >= 0.45 else None,
-            expected_net_value=ev,
-            explanation=f"Risk={p_fail*100:.0f}%, Action={action}",
-            missing_fields=[]
-        ))
-    return results
-
-
-@router.get("/dtrs/{dtr_id}", response_model=DTRResponse)
-async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
-    r = db.query(DTRMaster).filter(DTRMaster.dtr_id == dtr_id).first()
-    if r is None:
-        raise HTTPException(status_code=404, detail=f"DTR {dtr_id} not found")
-
+def _dtr_response(r: DTRMaster) -> DTRResponse:
+    """Build a DTRResponse from a DTRMaster row (single source of truth)."""
     p_fail = float(r.risk_score_30d or 0) / 100.0
     nlp_tags = _extract_nlp_tags(r.maintenance_notes)
     action = _recommend_action(p_fail, nlp_tags)
@@ -206,7 +166,6 @@ async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
         "capacity_kva": r.capacity_kva,
         "ambient_temp_c": r.ambient_temp_c,
     })
-
     return DTRResponse(
         dtr_id=r.dtr_id, division=_division_label(r), circle=r.circle,
         sub_division=r.sub_division, feeder=r.feeder,
@@ -220,7 +179,7 @@ async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
         load_factor=thermal.get("load_factor"),
         hot_spot_temp_c=thermal.get("hot_spot_temp_c"),
         thermal_aging_factor=thermal.get("aging_acceleration"),
-        data_confidence_badge=r.data_confidence or 'Moderate',
+        data_confidence_badge=r.data_confidence or "Moderate",
         observability=_observability_label(r.data_confidence or "Moderate"),
         failure_probability=p_fail,
         health_score=int(r.health_index or 50),
@@ -231,8 +190,23 @@ async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
         recommendation=action if p_fail >= 0.45 else None,
         expected_net_value=ev,
         explanation=f"Risk={p_fail*100:.0f}%, Action={action}",
-        missing_fields=[]
+        missing_fields=[],
     )
+
+
+# ── DTR listing ──
+@router.get("/dtrs", response_model=List[DTRResponse])
+async def list_dtrs(db: Session = Depends(get_db)):
+    return [_dtr_response(r) for r in db.query(DTRMaster).all()]
+
+
+@router.get("/dtrs/{dtr_id}", response_model=DTRResponse)
+async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
+    r = db.query(DTRMaster).filter(DTRMaster.dtr_id == dtr_id).first()
+    if r is None:
+        raise HTTPException(status_code=404, detail=f"DTR {dtr_id} not found")
+
+    return _dtr_response(r)
 
 
 # ── Batch scoring ──
@@ -364,33 +338,9 @@ async def ingest_reading(dtr_id: str, req: TelemetryReadingRequest, db: Session 
                       notes_snapshot=r.maintenance_notes))
     db.commit()
     db.refresh(r)
-    # recompute thermal + risk proxy
-    p_fail = float(r.risk_score_30d or 0) / 100.0
-    nlp_tags = _extract_nlp_tags(r.maintenance_notes)
-    action = _recommend_action(p_fail, nlp_tags)
-    ev = _expected_net_value(p_fail, action)
-    thermal = compute_thermal_profile({"feeder_load_kw": r.feeder_load_kw, "capacity_kva": r.capacity_kva, "ambient_temp_c": r.ambient_temp_c})
     db.add(AuditLog(action="telemetry_ingest", entity=dtr_id, detail=f"load={r.feeder_load_kw} amb={r.ambient_temp_c}"))
     db.commit()
-    return DTRResponse(
-        dtr_id=r.dtr_id, division=_division_label(r), circle=r.circle,
-        sub_division=r.sub_division, feeder=r.feeder,
-        capacity_kva=r.capacity_kva, age_years=r.age_years,
-        installation_date=r.installation_date, last_inspection_date=r.last_inspection_date,
-        feeder_load_kw=r.feeder_load_kw, ambient_temp_c=r.ambient_temp_c,
-        oil_temp_c=r.oil_temp_c, past_fault_count=r.past_fault_count,
-        last_fault_date=r.last_fault_date, maintenance_notes=r.maintenance_notes,
-        risk_score_30d=r.risk_score_30d, health_index=r.health_index,
-        data_confidence=r.data_confidence, latitude=r.latitude, longitude=r.longitude,
-        load_factor=thermal.get("load_factor"), hot_spot_temp_c=thermal.get("hot_spot_temp_c"),
-        thermal_aging_factor=thermal.get("aging_acceleration"),
-        data_confidence_badge=r.data_confidence or "Moderate",
-        observability=_observability_label(r.data_confidence or "Moderate"),
-        failure_probability=p_fail, health_score=int(r.health_index or 50),
-        anomaly_score=0.0, nlp_tags=nlp_tags, shap_drivers=_shap_for(r, p_fail),
-        recommended_actions=[action], recommendation=action if p_fail >= 0.45 else None,
-        expected_net_value=ev, explanation=f"Risk={p_fail*100:.0f}%, Action={action}", missing_fields=[]
-    )
+    return _dtr_response(r)
 
 
 # ── Work-order approvals (persistent) ──

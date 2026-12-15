@@ -7,6 +7,9 @@ import type {
   WhatIfRequest,
   WhatIfResponse,
   ModelMetrics,
+  DTRHistoryEntry,
+  WorkOrderApproval,
+  AuditLogEntry,
 } from "@/types/vidyut";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
@@ -59,20 +62,20 @@ export const api = {
   async modelMetrics(): Promise<ModelMetrics> {
     return request<ModelMetrics>("/api/v1/model/metrics");
   },
-  async dtrHistory(id: string, signal?: AbortSignal): Promise<import("@/types/vidyut").DTRHistoryEntry[]> {
-    return request<import("@/types/vidyut").DTRHistoryEntry[]>(`/api/v1/dtrs/${id}/history`, { signal });
+  async dtrHistory(id: string, signal?: AbortSignal): Promise<DTRHistoryEntry[]> {
+    return request<DTRHistoryEntry[]>(`/api/v1/dtrs/${id}/history`, { signal });
   },
-  async approveWorkOrder(dtr_id: string, approved: boolean, approved_by = "engineer", note = ""): Promise<import("@/types/vidyut").WorkOrderApproval> {
-    return request<import("@/types/vidyut").WorkOrderApproval>("/api/v1/work-orders/approve", {
+  async approveWorkOrder(dtr_id: string, approved: boolean, approved_by = "engineer", note = ""): Promise<WorkOrderApproval> {
+    return request<WorkOrderApproval>("/api/v1/work-orders/approve", {
       method: "POST",
       body: JSON.stringify({ dtr_id, approved, approved_by, note }),
     });
   },
-  async listApprovals(signal?: AbortSignal): Promise<import("@/types/vidyut").WorkOrderApproval[]> {
-    return request<import("@/types/vidyut").WorkOrderApproval[]>("/api/v1/work-orders/approvals", { signal });
+  async listApprovals(signal?: AbortSignal): Promise<WorkOrderApproval[]> {
+    return request<WorkOrderApproval[]>("/api/v1/work-orders/approvals", { signal });
   },
-  async auditLog(limit = 50, signal?: AbortSignal): Promise<import("@/types/vidyut").AuditLogEntry[]> {
-    return request<import("@/types/vidyut").AuditLogEntry[]>(`/api/v1/audit-log?limit=${limit}`, { signal });
+  async auditLog(limit = 50, signal?: AbortSignal): Promise<AuditLogEntry[]> {
+    return request<AuditLogEntry[]>(`/api/v1/audit-log?limit=${limit}`, { signal });
   },
   async fairnessSummary(signal?: AbortSignal): Promise<{ by_discom: Array<{ discom: string; n: number; high: number; sparse: number; avg_risk: number }>; total: number }> {
     return request(`/api/v1/fairness/summary`, { signal });
