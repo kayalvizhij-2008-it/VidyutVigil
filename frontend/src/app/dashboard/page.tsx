@@ -143,14 +143,14 @@ export default function DashboardOverviewPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-center gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Command Overview</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#171715]">Command Overview</h1>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${live ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
           {live ? "Live backend data" : "Sample data (backend offline)"}
         </span>
         <button
           type="button"
           onClick={() => setBriefOpen(true)}
-          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#070B14] transition-colors hover:bg-champagne"
+          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#F8F7F4] transition-colors hover:bg-champagne"
         >
           <FileText className="h-4 w-4" aria-hidden />
           Generate Sub-Division O&amp;M Brief
@@ -171,7 +171,7 @@ export default function DashboardOverviewPage() {
             onClick={() => { setDiscom(c); setCircleFilter(null); setFeederFilter(null); setDivisionFilter(null); }}
             className={`tnum rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors ${
               discom === c
-                ? "border-champagne bg-emerald-400 text-[#070B14]"
+                ? "border-champagne bg-emerald-400 text-[#F8F7F4]"
                 : "border-white/15 bg-white/[0.03] text-slate-300 hover:border-white/30"
             }`}
           >
@@ -181,7 +181,7 @@ export default function DashboardOverviewPage() {
         <select
           aria-label="Circle filter" value={circleFilter ?? "all"}
           onChange={(e) => setCircleFilter(e.target.value === "all" ? null : e.target.value)}
-          className="rounded-lg border border-white/15 bg-[#0D1424] px-3 py-1.5 text-[12px] text-slate-200"
+          className="rounded-lg border border-white/15 bg-[#FFFFFF] px-3 py-1.5 text-[12px] text-slate-200"
         >
           <option value="all">All circles</option>
           {circles.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -189,7 +189,7 @@ export default function DashboardOverviewPage() {
         <select
           aria-label="Feeder filter" value={feederFilter ?? "all"}
           onChange={(e) => setFeederFilter(e.target.value === "all" ? null : e.target.value)}
-          className="rounded-lg border border-white/15 bg-[#0D1424] px-3 py-1.5 text-[12px] text-slate-200"
+          className="rounded-lg border border-white/15 bg-[#FFFFFF] px-3 py-1.5 text-[12px] text-slate-200"
         >
           <option value="all">All feeders</option>
           {feeders.map((f) => <option key={f} value={f}>{f}</option>)}
@@ -211,8 +211,8 @@ export default function DashboardOverviewPage() {
       </div>
 
       <div className="mt-6 grid gap-4 lg:grid-cols-5">
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm lg:col-span-3" aria-label="Risk by division">
-          <h2 className="font-bold text-[#F8FAFC]">30-day failure risk by division</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm lg:col-span-3" aria-label="Risk by division">
+          <h2 className="font-bold text-[#171715]">30-day failure risk by division</h2>
           <p className="text-[12px] text-slate-400">
             Count of DTRs per risk tier (High ≥70% · Medium 45–70% · Low &lt;45%).{" "}
             <strong className="text-champagne">Click a bar to filter the urgent alerts below.</strong>
@@ -239,8 +239,8 @@ export default function DashboardOverviewPage() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm lg:col-span-2" aria-label="Calibration">
-          <h2 className="font-bold text-[#F8FAFC]">Calibration — unseen test</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm lg:col-span-2" aria-label="Calibration">
+          <h2 className="font-bold text-[#171715]">Calibration — unseen test</h2>
           <p className="tnum text-[12px] text-slate-400">
             PR-AUC {metrics.pr_auc.toFixed(2)} · ROC-AUC {metrics.roc_auc.toFixed(2)} · Brier {metrics.brier_score.toFixed(2)} · PSI {metrics.psi.toFixed(2)}
           </p>
@@ -268,8 +268,8 @@ export default function DashboardOverviewPage() {
         </section>
       </div>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Feeder risk breakdown">
-        <h2 className="font-bold text-[#F8FAFC]">30-day failure risk by feeder</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Feeder risk breakdown">
+        <h2 className="font-bold text-[#171715]">30-day failure risk by feeder</h2>
         <p className="text-[12px] text-slate-400">Click a feeder bar to filter the urgent alerts below. Top 12 feeders by high-risk count.</p>
         <div className="mt-3 h-60 w-full">
           <ResponsiveContainer width="100%" height="100%">
@@ -291,7 +291,7 @@ export default function DashboardOverviewPage() {
         </div>
       </section>
 
-      <section className="mt-4 rounded-xl border border-red-400/20 bg-[#0D1424] p-5 shadow-sm" aria-label="Urgent alerts">
+      <section className="mt-4 rounded-xl border border-red-400/20 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Urgent alerts">
         <div className="flex flex-wrap items-center gap-3">
           <h2 className="font-bold text-red-300">Urgent DTR alerts — highest 30-day risk</h2>
           {divisionFilter && (
@@ -328,7 +328,7 @@ export default function DashboardOverviewPage() {
       {/* Executive brief modal */}
       {briefOpen && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Sub-division O&M brief" onMouseDown={() => setBriefOpen(false)}>
-          <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0D1424] shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
+          <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#FFFFFF] shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
               <FileText className="h-4 w-4 text-champagne" aria-hidden />
               <h3 className="font-bold text-slate-50">Sub-Division O&amp;M Brief — {discom}</h3>
@@ -338,7 +338,7 @@ export default function DashboardOverviewPage() {
             </div>
             <pre className="tnum max-h-[52vh] overflow-y-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-300">{briefText}</pre>
             <div className="flex flex-wrap gap-2 border-t border-white/10 px-5 py-3.5">
-              <button type="button" onClick={copyBrief} className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#070B14] hover:bg-champagne">
+              <button type="button" onClick={copyBrief} className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#F8F7F4] hover:bg-champagne">
                 <ClipboardCopy className="h-4 w-4" aria-hidden /> Copy brief
               </button>
               <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/5">

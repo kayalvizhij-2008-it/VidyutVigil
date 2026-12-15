@@ -97,7 +97,7 @@ export default function CommandPalette() {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#0D1424] shadow-2xl"
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-white/15 bg-[#FFFFFF] shadow-2xl"
         onMouseDown={(e) => e.stopPropagation()}
         onKeyDown={onKeyDown}
       >

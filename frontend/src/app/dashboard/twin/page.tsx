@@ -244,7 +244,7 @@ export default function TwinPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-baseline gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Digital Twin &amp; Research Studio</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#171715]">Digital Twin &amp; Research Studio</h1>
         <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-300">
           Sample scenarios
         </span>
@@ -284,7 +284,7 @@ export default function TwinPage() {
           <button
             key={s.id} type="button" onClick={() => applyScenario(s)}
             className={`rounded-lg border px-3 py-2 text-[13px] font-semibold transition-colors ${
-              scenarioId === s.id ? "border-champagne bg-emerald-400 text-[#070B14]" : "border-white/15 bg-[#0D1424] text-slate-300 hover:border-white/25"
+              scenarioId === s.id ? "border-champagne bg-emerald-400 text-[#F8F7F4]" : "border-white/15 bg-[#FFFFFF] text-slate-300 hover:border-white/25"
             }`}
           >
             {s.name}
@@ -294,7 +294,7 @@ export default function TwinPage() {
 
       <div className="mt-4 grid gap-4 lg:grid-cols-5">
         {/* Twin viewport */}
-        <section className="overflow-hidden rounded-xl border border-white/10 shadow-sm lg:col-span-3" aria-label="Transformer twin viewport" style={{ background: "radial-gradient(720px 420px at 50% 0%, rgba(14,116,144,0.20), transparent 65%), #0D1424" }}>
+        <section className="overflow-hidden rounded-xl border border-white/10 shadow-sm lg:col-span-3" aria-label="Transformer twin viewport" style={{ background: "radial-gradient(720px 420px at 50% 0%, rgba(14,116,144,0.20), transparent 65%), #FFFFFF" }}>
           <div className="flex flex-wrap items-center gap-2 border-b border-white/10 px-4 py-2.5">
             <span className="tnum font-mono text-[12px] font-bold text-slate-200">DTR-TWIN · {scenario.capacityKva} kVA · ONAN</span>
             <span className="tnum rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] font-semibold text-slate-300">
@@ -332,17 +332,17 @@ export default function TwinPage() {
                 >
                   <span className={`relative flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold shadow-lg backdrop-blur transition-colors ${
                     active
-                      ? "border-amber-300 bg-amber-400 text-[#070B14]"
-                      : "border-champagne/50 bg-[#0D1424]/85 text-emerald-200 hover:border-emerald-200 hover:bg-[#131C31]"
+                      ? "border-amber-300 bg-amber-400 text-[#F8F7F4]"
+                      : "border-champagne/50 bg-[#FFFFFF]/85 text-emerald-200 hover:border-emerald-200 hover:bg-[#131C31]"
                   }`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-[#070B14]" : "bg-champagne"}`} aria-hidden />
+                    <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-[#F8F7F4]" : "bg-champagne"}`} aria-hidden />
                     {pin.label}
                   </span>
                 </button>
               );
             })}
             {highlightZone && (
-              <div className="tnum absolute bottom-3 left-3 rounded-lg border border-amber-400/40 bg-[#0D1424]/90 px-3 py-2 text-[12px] text-amber-200 backdrop-blur" role="status">
+              <div className="tnum absolute bottom-3 left-3 rounded-lg border border-amber-400/40 bg-[#FFFFFF]/90 px-3 py-2 text-[12px] text-amber-200 backdrop-blur" role="status">
                 Zone: <strong>{ZONE_LABEL[highlightZone]}</strong>
                 <button type="button" onClick={() => setHighlightZone(null)} className="ml-2 text-slate-400 underline-offset-2 hover:text-slate-100 hover:underline">
                   clear
@@ -355,7 +355,7 @@ export default function TwinPage() {
             {PRESETS.map((p) => (
               <button
                 key={p.id} type="button" onClick={() => setPreset(p.id)}
-                className={`rounded-md px-2.5 py-1.5 text-[12px] font-semibold ${preset === p.id ? "bg-emerald-400 text-[#070B14]" : "bg-white/[0.06] text-slate-300 hover:bg-white/10"}`}
+                className={`rounded-md px-2.5 py-1.5 text-[12px] font-semibold ${preset === p.id ? "bg-emerald-400 text-[#F8F7F4]" : "bg-white/[0.06] text-slate-300 hover:bg-white/10"}`}
               >
                 {p.label}
               </button>
@@ -375,7 +375,7 @@ export default function TwinPage() {
               <button
                 type="button"
                 onClick={() => { if (daysAgo === 0) setDaysAgo(180); setPlaying((p) => !p); }}
-                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-3 py-1.5 text-[12px] font-bold text-[#070B14] hover:bg-champagne"
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-3 py-1.5 text-[12px] font-bold text-[#F8F7F4] hover:bg-champagne"
                 aria-label={playing ? "Pause replay" : "Play 6-month degradation replay"}
               >
                 {playing ? <Pause className="h-3.5 w-3.5" aria-hidden /> : <Play className="h-3.5 w-3.5" aria-hidden />}
@@ -410,8 +410,8 @@ export default function TwinPage() {
 
         {/* Controls + readouts */}
         <div className="space-y-4 lg:col-span-2">
-          <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="What-if sliders">
-            <h2 className="font-bold text-[#F8FAFC]">Live research sliders</h2>
+          <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="What-if sliders">
+            <h2 className="font-bold text-[#171715]">Live research sliders</h2>
             <div className="mt-4 space-y-4">
               <div>
                 <label htmlFor="load" className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Load factor K (p.u.)</label>
@@ -430,7 +430,7 @@ export default function TwinPage() {
               </div>
               <div>
                 <label htmlFor="act" className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Mitigation action</label>
-                <select id="act" value={mitigation} onChange={(e) => setMitigation(e.target.value as MitigationId)} className="mt-1 block w-full rounded-lg border border-white/15 bg-[#0D1424] px-3 py-2 text-sm text-slate-200">
+                <select id="act" value={mitigation} onChange={(e) => setMitigation(e.target.value as MitigationId)} className="mt-1 block w-full rounded-lg border border-white/15 bg-[#FFFFFF] px-3 py-2 text-sm text-slate-200">
                   {(Object.keys(MITIGATIONS) as MitigationId[]).map((id) => (
                     <option key={id} value={id}>{MITIGATIONS[id].label}</option>
                   ))}
@@ -440,7 +440,7 @@ export default function TwinPage() {
                   type="button"
                   role="switch" aria-checked={mitigationApplied}
                   onClick={() => setMitigationApplied((v) => !v)}
-                  className={`mt-2 w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-colors ${mitigationApplied ? "bg-emerald-400 text-[#070B14]" : "border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20"}`}
+                  className={`mt-2 w-full rounded-lg px-4 py-2.5 text-sm font-bold transition-colors ${mitigationApplied ? "bg-emerald-400 text-[#F8F7F4]" : "border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 hover:bg-emerald-400/20"}`}
                 >
                   {mitigationApplied ? "✓ Mitigation applied — twin cooled" : "Apply Mitigation (counterfactual)"}
                 </button>
@@ -448,8 +448,8 @@ export default function TwinPage() {
             </div>
           </section>
 
-          <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Thermal readouts">
-            <h2 className="font-bold text-[#F8FAFC]">
+          <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Thermal readouts">
+            <h2 className="font-bold text-[#171715]">
               Electro-thermal readouts
               <span className="tnum ml-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400">
                 {mitigationApplied ? "after mitigation" : "current unmitigated"}{daysAgo > 0 ? ` · T−${daysAgo}d` : ""}
@@ -491,8 +491,8 @@ export default function TwinPage() {
 
       {/* SHAP + NLP coupling — clicking flies the camera to the stressed zone. */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="SHAP drivers">
-          <h2 className="font-bold text-[#F8FAFC]">TreeSHAP drivers — live with sliders</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="SHAP drivers">
+          <h2 className="font-bold text-[#171715]">TreeSHAP drivers — live with sliders</h2>
           <p className="mt-1 text-[12px] text-slate-400">Click a driver (below the chart) to fly the twin camera to the stressed assembly.</p>
           <div className="mt-3">
             <ShapDriverChart drivers={drivers} />
@@ -504,7 +504,7 @@ export default function TwinPage() {
               return (
                 <button
                   key={d.feature} type="button" onClick={() => focusZone(zone)} aria-pressed={active}
-                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#070B14]" : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#F8F7F4]" : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20"}`}
                 >
                   {d.feature} → {ZONE_LABEL[zone]}
                 </button>
@@ -512,8 +512,8 @@ export default function TwinPage() {
             })}
           </div>
         </section>
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Technician note NLP">
-          <h2 className="font-bold text-[#F8FAFC]">Technician note NLP evidence</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Technician note NLP">
+          <h2 className="font-bold text-[#171715]">Technician note NLP evidence</h2>
           <p className="mt-2 rounded-lg bg-white/[0.03] p-3 text-sm italic text-slate-300">“{scenario.notes}”</p>
           <div className="mt-3 flex flex-wrap gap-1.5">
             {scenario.tags.map((t) => {
@@ -522,7 +522,7 @@ export default function TwinPage() {
               return (
                 <button
                   key={t} type="button" onClick={() => focusZone(zone)} aria-pressed={active}
-                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#070B14]" : "border-amber-400/30 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#F8F7F4]" : "border-amber-400/30 bg-amber-400/10 text-amber-200 hover:bg-amber-400/20"}`}
                 >
                   {t.replace(/_/g, " ")} → {ZONE_LABEL[zone]}
                 </button>
@@ -543,8 +543,8 @@ export default function TwinPage() {
           { t: "TreeSHAP explanations", b: "Per-DTR attributions from the LightGBM model, shown as top risk drivers in plain engineering language and linked to the affected twin zone (winding, oil, bushings, LT terminals). Click one to fly there." },
           { t: "Temporal validation", b: "Train → validation → unseen test by inspection date (no post-event leakage). Calibration (isotonic, on validation) + PR-AUC / Brier / PSI drift are reported in the Model Lab. Unconfirmed columns stay flagged as priors." },
         ].map((c) => (
-          <article key={c.t} className="lift rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm">
-            <h3 className="text-sm font-bold text-[#F8FAFC]">{c.t}</h3>
+          <article key={c.t} className="lift rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm">
+            <h3 className="text-sm font-bold text-[#171715]">{c.t}</h3>
             <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{c.b}</p>
           </article>
         ))}

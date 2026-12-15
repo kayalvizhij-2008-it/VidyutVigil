@@ -8,8 +8,8 @@ export default function SLAPage() {
   useEffect(() => { api.slaDivisions().then(setRows).catch(() => setRows([])); }, []);
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-[#F8FAFC]">Division SLA</h1>
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#0D1424]">
+      <h1 className="text-2xl font-bold text-[#171715]">Division SLA</h1>
+      <div className="overflow-x-auto rounded-xl border border-white/10 bg-[#FFFFFF]">
         <table className="w-full text-sm">
           <thead className="text-slate-400">
             <tr><th className="p-3 text-left">Division</th><th className="p-3">MTTR (h)</th><th className="p-3">MTTI (h)</th><th className="p-3">Compliance %</th><th className="p-3">Breaches</th></tr>

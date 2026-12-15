@@ -147,7 +147,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
         ← Back to dispatch queue
       </Link>
       <div className="mt-2 flex flex-wrap items-baseline gap-3">
-        <h1 className="font-mono text-2xl font-bold tracking-tight text-[#F8FAFC]">{dtr.dtr_id}</h1>
+        <h1 className="font-mono text-2xl font-bold tracking-tight text-[#171715]">{dtr.dtr_id}</h1>
         <span className="text-slate-400">{dtr.division} · {dtr.circle} · {dtr.feeder}</span>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${live ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
           {live ? "Live backend" : "Sample fallback"}
@@ -156,11 +156,11 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {/* Health / risk gauge card */}
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Health and risk">
-          <h2 className="font-bold text-[#F8FAFC]">Health &amp; 30-day risk</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Health and risk">
+          <h2 className="font-bold text-[#171715]">Health &amp; 30-day risk</h2>
           <div className="mt-4">
             <div className="flex items-baseline justify-between text-[12px] font-semibold uppercase text-slate-400">
-              <span>Health Index</span><span className="tnum text-[#F8FAFC]">{health}/100</span>
+              <span>Health Index</span><span className="tnum text-[#171715]">{health}/100</span>
             </div>
             <div className="mt-1 h-3 overflow-hidden rounded-full bg-white/[0.06]">
               <div className={`h-full ${gaugeColor}`} style={{ width: `${health}%` }} />
@@ -185,7 +185,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
             <div className="flex justify-between"><dt className="text-slate-400">Anomaly score (IF)</dt><dd className="tnum font-semibold">{dtr.anomaly_score.toFixed(2)}</dd></div>
           </dl>
           {dtr.recommendation && (
-            <p className="mt-4 rounded-lg bg-emerald-400 px-3 py-2.5 text-sm text-[#070B14]">
+            <p className="mt-4 rounded-lg bg-emerald-400 px-3 py-2.5 text-sm text-[#F8F7F4]">
               <span className="font-semibold">{dtr.recommendation}</span>
               {dtr.expected_net_value != null && (
                 <span className="tnum block text-[13px] text-slate-300">Expected net value {formatINR(dtr.expected_net_value)}</span>
@@ -198,8 +198,8 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
         </section>
 
         {/* Trend chart */}
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm lg:col-span-2" aria-label="Degradation trend">
-          <h2 className="font-bold text-[#F8FAFC]">Degradation &amp; load trend (illustrative 12-month reconstruction)</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm lg:col-span-2" aria-label="Degradation trend">
+          <h2 className="font-bold text-[#171715]">Degradation &amp; load trend (illustrative 12-month reconstruction)</h2>
           <p className="text-[12px] text-slate-400">Derived deterministically from current load/fault profile for demo — replaced by logged history when connected.</p>
           <div className="mt-3 h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -231,8 +231,8 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
       )}
 
       {twins.length > 0 && (
-        <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Operational twins">
-          <h2 className="font-bold text-[#F8FAFC]">Similar DTR family & proven mitigations</h2>
+        <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Operational twins">
+          <h2 className="font-bold text-[#171715]">Similar DTR family & proven mitigations</h2>
           <ul className="mt-2 space-y-2 text-sm">
             {twins.map((t) => (
               <li key={t.dtr_id} className="flex items-center justify-between rounded border border-white/5 px-3 py-2">
@@ -246,8 +246,8 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
       )}
 
       {history.length > 0 && (
-        <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Logged history">
-          <h2 className="font-bold text-[#F8FAFC]">Logged history (from backend DTRHistory)</h2>
+        <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Logged history">
+          <h2 className="font-bold text-[#171715]">Logged history (from backend DTRHistory)</h2>
           <p className="text-[12px] text-slate-400">Real readings persisted via telemetry ingestion; replaces the illustrative reconstruction when present.</p>
           <div className="mt-3 h-60 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -266,16 +266,16 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
       )}
 
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="SHAP drivers">
-          <h2 className="font-bold text-[#F8FAFC]">TreeSHAP top risk drivers</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="SHAP drivers">
+          <h2 className="font-bold text-[#171715]">TreeSHAP top risk drivers</h2>
           <p className="text-[12px] text-slate-400">Plain-engineering translation of local attributions (sample model until trained on live data).</p>
           <div className="mt-3">
             <ShapDriverChart drivers={dtr.shap_drivers} />
           </div>
         </section>
 
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Technician notes NLP">
-          <h2 className="font-bold text-[#F8FAFC]">Technician remarks — NLP evidence</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Technician notes NLP">
+          <h2 className="font-bold text-[#171715]">Technician remarks — NLP evidence</h2>
           <div className="mt-3 rounded-lg bg-white/[0.03] p-4">
             <HighlightedNotes text={dtr.maintenance_notes || "No maintenance notes recorded (sparse telemetry — absence of notes is not evidence of health)."} />
           </div>
@@ -297,8 +297,8 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
 
       {/* Annotated remark timeline + IEC thermal curve */}
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Annotated technician remark timeline">
-          <h2 className="font-bold text-[#F8FAFC]">Annotated technician remark timeline</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Annotated technician remark timeline">
+          <h2 className="font-bold text-[#171715]">Annotated technician remark timeline</h2>
           <p className="text-[12px] text-slate-400">
             Historical log reconstructed from this asset&apos;s fault tags and remarks — cues are the exact NLP source spans, colour-coded by failure mode.
           </p>
@@ -328,8 +328,8 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
           </ol>
         </section>
 
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="IEC thermal stress curve">
-          <h2 className="font-bold text-[#F8FAFC]">IEC 60076-7 thermal stress curve</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="IEC thermal stress curve">
+          <h2 className="font-bold text-[#171715]">IEC 60076-7 thermal stress curve</h2>
           <p className="tnum text-[12px] text-slate-400">
             Hot-spot θ<sub>h</sub> = θ<sub>a</sub> + 23·K<sup>0.9</sup> + 23·K<sup>0.8</sup> and insulation aging V = 2<sup>(θh−98)/6</sup> at θ<sub>a</sub> = {dtr.ambient_temp_c ?? 35} °C
             {dtr.ambient_temp_c == null ? " (prior — ambient missing)" : ""}. Every +6 °C above 98 °C doubles aging.

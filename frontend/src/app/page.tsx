@@ -42,12 +42,12 @@ export default function LandingPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#101713] text-[#F5F2E9] overflow-x-hidden">
+    <main className="min-h-screen bg-[#F8F7F4] text-[#171715] overflow-x-hidden">
       <AtmosphericBg />
       {/* Hero */}
       <section className="relative h-screen w-full overflow-hidden">
         <HeroSceneDynamic />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#101713]/30 to-[#101713] pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#F8F7F4]/30 to-[#F8F7F4] pointer-events-none" />
         <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-6">
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
@@ -63,7 +63,7 @@ export default function LandingPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.7 }}
-            className="mt-6 max-w-2xl text-lg text-[#A6B1AA]"
+            className="mt-6 max-w-2xl text-lg text-[#57534E]"
           >
             30-day distribution-transformer failure-risk scoring, SHAP explainability and constrained crew dispatch for Odisha DISCOMs. Sample-data prototype.
           </motion.p>
@@ -73,7 +73,7 @@ export default function LandingPage() {
             transition={{ delay: 0.5, duration: 0.7 }}
             className="mt-8 flex flex-wrap gap-3 justify-center"
           >
-            <Link href="/dashboard" className="rounded-full bg-emerald-500 px-6 py-3 font-semibold text-[#101713] shadow-glow hover:bg-emerald-400 transition">
+            <Link href="/dashboard" className="rounded-full bg-emerald-500 px-6 py-3 font-semibold text-[#F8F7F4] shadow-glow hover:bg-emerald-400 transition">
               Launch O&M Dashboard
             </Link>
             <Link href="/dashboard/simulator" className="rounded-full border border-champagne/40 px-6 py-3 font-semibold text-champagne hover:bg-champagne/10 transition">
@@ -84,7 +84,7 @@ export default function LandingPage() {
             </Link>
           </motion.div>
         </div>
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#A6B1AA] text-sm animate-bounce">Scroll ↓</div>
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#57534E] text-sm animate-bounce">Scroll ↓</div>
       </section>
 
       <ScrollStory />
@@ -105,7 +105,7 @@ export default function LandingPage() {
         <div
           onPointerDown={onSplitPointer}
           onPointerMove={(e) => { if (e.buttons) onSplitPointer(e); }}
-          className="relative h-64 rounded-2xl overflow-hidden border border-[#2A2A26] cursor-ew-resize select-none"
+          className="relative h-64 rounded-2xl overflow-hidden border border-[#E3DFD5] cursor-ew-resize select-none"
         >
           <div className="absolute inset-0 bg-gradient-to-r from-[#DC2626]/20 to-[#D97706]/20" />
           <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#16A34A]/30 to-[#20A879]/30" style={{ width: `${split}%` }} />
@@ -115,7 +115,7 @@ export default function LandingPage() {
           <div className="absolute top-4 left-4 text-sm font-semibold text-[#16A34A]">Predictive (left)</div>
           <div className="absolute top-4 right-4 text-sm font-semibold text-[#DC2626]">Reactive (right)</div>
         </div>
-        <p className="mt-4 text-sm text-[#A6B1AA]">Drag the divider to compare. Split: {split.toFixed(0)}%</p>
+        <p className="mt-4 text-sm text-[#57534E]">Drag the divider to compare. Split: {split.toFixed(0)}%</p>
       </section>
 
       {/* Stress-state toggle */}
@@ -126,7 +126,7 @@ export default function LandingPage() {
             <button
               key={s.id}
               onClick={() => setActive(s.id)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active === s.id ? "bg-emerald-500 text-[#101713]" : "border border-[#2A2A26] text-[#A6B1AA] hover:text-[#F5F2E9]"}`}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active === s.id ? "bg-emerald-500 text-[#F8F7F4]" : "border border-[#E3DFD5] text-[#57534E] hover:text-[#171715]"}`}
               style={active === s.id ? { boxShadow: `0 0 20px ${s.color}55` } : {}}
             >
               {s.label}
@@ -135,15 +135,15 @@ export default function LandingPage() {
         </div>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="card p-6">
-            <div className="text-sm text-[#A6B1AA]">Risk %</div>
+            <div className="text-sm text-[#57534E]">Risk %</div>
             <div className="font-display text-4xl font-bold mt-2" style={{ color: state.color }}>{(state.risk * 100).toFixed(0)}%</div>
           </div>
           <div className="card p-6">
-            <div className="text-sm text-[#A6B1AA]">Health Index</div>
+            <div className="text-sm text-[#57534E]">Health Index</div>
             <div className="font-display text-4xl font-bold mt-2 text-champagne">{state.health}</div>
           </div>
           <div className="card p-6">
-            <div className="text-sm text-[#A6B1AA]">Priority</div>
+            <div className="text-sm text-[#57534E]">Priority</div>
             <div className="font-display text-2xl font-bold mt-2 text-copper">{state.priority}</div>
           </div>
         </div>
@@ -157,7 +157,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-6">
               <div className="relative h-28 w-28">
                 <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
-                  <circle cx="50" cy="50" r="42" stroke="#2A2A26" strokeWidth="8" fill="none" />
+                  <circle cx="50" cy="50" r="42" stroke="#E3DFD5" strokeWidth="8" fill="none" />
                   <circle cx="50" cy="50" r="42" stroke="#DC2626" strokeWidth="8" fill="none"
                     strokeDasharray={`${top.failure_probability * 264} 264`} strokeLinecap="round" />
                 </svg>
@@ -167,7 +167,7 @@ export default function LandingPage() {
               </div>
               <div>
                 <div className="font-display text-2xl font-bold">{top.dtr_id}</div>
-                <div className="text-sm text-[#A6B1AA] mt-1">{top.division} · {top.feeder} · {top.capacity_kva} kVA</div>
+                <div className="text-sm text-[#57534E] mt-1">{top.division} · {top.feeder} · {top.capacity_kva} kVA</div>
                 <div className="mt-3 text-sm">{top.recommendation ?? top.recommended_actions[0]}</div>
               </div>
             </div>
@@ -189,15 +189,15 @@ export default function LandingPage() {
               className="card p-6 hover:-translate-y-1 transition"
             >
               <div className="font-display text-lg font-semibold text-champagne">{f.title}</div>
-              <p className="mt-2 text-sm text-[#A6B1AA]">{f.body}</p>
+              <p className="mt-2 text-sm text-[#57534E]">{f.body}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#2A2A26] py-10">
-        <div className="container text-sm text-[#A6B1AA]">
+      <footer className="border-t border-[#E3DFD5] py-10">
+        <div className="container text-sm text-[#57534E]">
           <div className="gradient-text font-display text-xl font-bold">VidyutVigil</div>
           <p className="mt-2">Sample-data prototype for the Odisha Energy Innovation Challenge 2027. Not for production use.</p>
           <p className="mt-1">Responsible AI: human-in-the-loop approvals, TreeSHAP explainability, confidence labels.</p>

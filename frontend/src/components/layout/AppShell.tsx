@@ -30,11 +30,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider>
-      <div className="flex min-h-screen flex-col bg-transparent text-[#F8FAFC]">
-        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/85 backdrop-blur">
+      <div className="flex min-h-screen flex-col bg-transparent text-[#171715]">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#F8F7F4]/85 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5" aria-label="VidyutVigil home">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-[#070B14] shadow-[0_0_18px_rgba(6,182,212,0.45)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-[#F8F7F4] shadow-[0_0_18px_rgba(6,182,212,0.45)]">
                 <Activity className="h-5 w-5" aria-hidden />
               </span>
               <span className="leading-tight">
@@ -52,7 +52,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                   aria-current={isActive(href) ? "page" : undefined}
                   className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive(href)
-                      ? "bg-emerald-500 text-[#070B14]"
+                      ? "bg-emerald-500 text-[#F8F7F4]"
                       : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
                   }`}
                 >
@@ -73,7 +73,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
               aria-label="Language"
               value={lang}
               onChange={(e) => { const l = e.target.value as Lang; setLang(l); setLangState(l); }}
-              className="ml-2 rounded border border-white/15 bg-[#0D1424] px-2 py-1 text-[12px] text-slate-200"
+              className="ml-2 rounded border border-white/15 bg-[#FFFFFF] px-2 py-1 text-[12px] text-slate-200"
             >
               {(Object.keys(LANG_LABELS) as Lang[]).map((l) => (
                 <option key={l} value={l}>{LANG_LABELS[l]}</option>
@@ -85,7 +85,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
         <CommandPalette />
 
-        <footer className="border-t border-white/10 bg-[#070B14]/60">
+        <footer className="border-t border-white/10 bg-[#F8F7F4]/60">
           <div className="mx-auto max-w-7xl px-4 py-5 text-[12px] leading-relaxed text-slate-500 sm:px-6">
             <p>
               <strong className="text-slate-300">VidyutVigil</strong> — Odisha Energy Innovation

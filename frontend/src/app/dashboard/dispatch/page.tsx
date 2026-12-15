@@ -79,12 +79,12 @@ export default function DispatchPage() {
     }).sort((a, b) => b.failure_probability - a.failure_probability);
   }, [dtrs, query, tier, division, actionFilter, confidence]);
 
-  const selectCls = "rounded-lg border border-white/15 bg-[#0D1424] px-3 py-2 text-sm text-slate-200";
+  const selectCls = "rounded-lg border border-white/15 bg-[#FFFFFF] px-3 py-2 text-sm text-slate-200";
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-baseline gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Prioritised Dispatch &amp; Resource Optimiser</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#171715]">Prioritised Dispatch &amp; Resource Optimiser</h1>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${live ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
           {live ? "Live backend data" : "Sample data (backend offline)"}
         </span>
@@ -99,7 +99,7 @@ export default function DispatchPage() {
           type="search" value={query} onChange={(e) => setQuery(e.target.value)}
           placeholder="Search DTR ID / feeder / division…"
           aria-label="Search DTRs"
-          className="w-full rounded-lg border border-white/15 bg-[#0D1424] px-3 py-2 text-sm sm:w-64"
+          className="w-full rounded-lg border border-white/15 bg-[#FFFFFF] px-3 py-2 text-sm sm:w-64"
         />
         <select aria-label="Risk tier" value={tier} onChange={(e) => setTier(e.target.value)} className={selectCls}>
           <option value="all">All risk tiers</option>
@@ -124,7 +124,7 @@ export default function DispatchPage() {
         </span>
       </div>
 
-      <div className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#0D1424] shadow-sm">
+      <div className="mt-4 overflow-x-auto rounded-xl border border-white/10 bg-[#FFFFFF] shadow-sm">
         <table className="w-full min-w-[860px] text-left text-[13px]">
           <thead>
             <tr className="border-b border-white/10 bg-white/[0.03] text-slate-400">
@@ -179,7 +179,7 @@ export default function DispatchPage() {
       {selected && (
         <div className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-[2px]" onMouseDown={() => setSelected(null)}>
           <aside
-            className="drawer-in absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#0D1424] shadow-2xl"
+            className="drawer-in absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#FFFFFF] shadow-2xl"
             role="dialog"
             aria-modal="true"
             aria-label={`Work-order inspector ${selected.dtr_id}`}

@@ -25,9 +25,9 @@ export default function KpiStrip({ dtrs, crewUtilisationPct }: { dtrs: DTRRespon
   return (
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
       {cards.map((c) => (
-        <div key={c.label} className="rounded-xl border border-white/10 bg-[#0D1424] p-4 shadow-sm">
+        <div key={c.label} className="rounded-xl border border-white/10 bg-[#FFFFFF] p-4 shadow-sm">
           <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{c.label}</p>
-          <p className="tnum mt-1 text-2xl font-bold text-[#F8FAFC]">{c.value}</p>
+          <p className="tnum mt-1 text-2xl font-bold text-[#171715]">{c.value}</p>
           <p className="mt-0.5 text-[12px] text-slate-400">{c.sub}</p>
         </div>
       ))}

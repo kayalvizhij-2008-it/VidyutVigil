@@ -565,6 +565,15 @@ async def operational_twins(dtr_id: str, db: Session = Depends(get_db)):
 @router.get("/outages/correlation")
 async def outages_correlation(db: Session = Depends(get_db)):
     events = db.query(OutageEvent).all()
+    if not events:
+        # Demo fallback so the page is never empty
+        feeders = [f[0] for f in db.query(DTRMaster.feeder).distinct().limit(3).all()]
+        for f in feeders:
+            div = db.query(DTRMaster.division).filter(DTRMaster.feeder == f).first()
+            ev = OutageEvent(feeder=f, division=div[0] if div else "", status="active (demo)")
+            db.add(ev)
+        db.commit()
+        events = db.query(OutageEvent).all()
     out = []
     for e in events:
         nearby = db.query(DTRMaster).filter(DTRMaster.feeder == e.feeder).all()

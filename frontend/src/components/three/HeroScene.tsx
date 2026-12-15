@@ -17,13 +17,13 @@ function Transformer() {
       {/* tank */}
       <mesh position={[0, 0, 0]}>
         <boxGeometry args={[1.6, 1.2, 1.0]} />
-        <meshStandardMaterial color="#2A2A26" metalness={0.6} roughness={0.4} emissive="#20A879" emissiveIntensity={0.08} />
+        <meshStandardMaterial color="#E3DFD5" metalness={0.6} roughness={0.4} emissive="#20A879" emissiveIntensity={0.08} />
       </mesh>
       {/* radiator fins */}
       {Array.from({ length: 6 }).map((_, i) => (
         <mesh key={i} position={[-0.95, -0.3 + i * 0.12, 0]}>
           <boxGeometry args={[0.15, 0.08, 0.9]} />
-          <meshStandardMaterial color="#142A20" metalness={0.5} roughness={0.5} />
+          <meshStandardMaterial color="#FFFFFF" metalness={0.5} roughness={0.5} />
         </mesh>
       ))}
       {/* bushings */}
@@ -36,7 +36,7 @@ function Transformer() {
       {/* base */}
       <mesh position={[0, -0.75, 0]}>
         <boxGeometry args={[1.9, 0.15, 1.1]} />
-        <meshStandardMaterial color="#101713" metalness={0.4} roughness={0.6} />
+        <meshStandardMaterial color="#F8F7F4" metalness={0.4} roughness={0.6} />
       </mesh>
     </group>
   );

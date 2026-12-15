@@ -32,7 +32,7 @@ function ShapScene() {
     <group ref={ref}>
       <mesh>
         <boxGeometry args={[1.2, 0.9, 0.8]} />
-        <meshStandardMaterial color="#2A2A26" wireframe />
+        <meshStandardMaterial color="#E3DFD5" wireframe />
       </mesh>
     </group>
   );

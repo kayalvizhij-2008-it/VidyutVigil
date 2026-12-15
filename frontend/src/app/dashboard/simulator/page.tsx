@@ -42,7 +42,7 @@ export default function SimulatorPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex flex-wrap items-baseline gap-3">
-        <h1 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Model Lab &amp; What-If Simulator</h1>
+        <h1 className="text-2xl font-bold tracking-tight text-[#171715]">Model Lab &amp; What-If Simulator</h1>
         <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide ${live ? "bg-emerald-400/10 text-emerald-300" : "bg-amber-400/10 text-amber-300"}`}>
           {live ? "Live backend metrics" : "Sample metrics (backend offline)"}
         </span>
@@ -54,8 +54,8 @@ export default function SimulatorPage() {
       </p>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-5">
-        <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm lg:col-span-3" aria-label="Model comparison">
-          <h2 className="font-bold text-[#F8FAFC]">Unseen-test benchmark: Primary vs Baseline</h2>
+        <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm lg:col-span-3" aria-label="Model comparison">
+          <h2 className="font-bold text-[#171715]">Unseen-test benchmark: Primary vs Baseline</h2>
           <p className="text-[12px] text-slate-400">
             {hasRealBaseline
               ? "Both models evaluated on the same unseen test split — baseline values are real (Logistic Regression, isotonic-calibrated on validation)."
@@ -103,12 +103,12 @@ export default function SimulatorPage() {
         </section>
 
         <div className="space-y-4 lg:col-span-2">
-          <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Calibration">
-            <h2 className="font-bold text-[#F8FAFC]">Calibration reliability</h2>
+          <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Calibration">
+            <h2 className="font-bold text-[#171715]">Calibration reliability</h2>
             <CalibrationChart data={metrics.calibration_deciles} />
           </section>
-          <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="PSI drift gauges">
-            <h2 className="font-bold text-[#F8FAFC]">PSI feature-drift gauges</h2>
+          <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="PSI drift gauges">
+            <h2 className="font-bold text-[#171715]">PSI feature-drift gauges</h2>
             <p className="text-[12px] text-slate-400">
               Aggregate PSI is the mean of per-feature train-vs-test PSI, computed leak-free by the backend pipeline.
             </p>
@@ -161,8 +161,8 @@ export default function SimulatorPage() {
             <p className="mt-2 text-[11px] text-slate-500">PSI &lt;0.1 stable · 0.1–0.25 moderate shift · &gt;0.25 significant drift requiring retraining review.</p>
           </section>
 
-          <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Drift and splits">
-            <h2 className="font-bold text-[#F8FAFC]">Drift &amp; split audit</h2>
+          <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Drift and splits">
+            <h2 className="font-bold text-[#171715]">Drift &amp; split audit</h2>
             <dl className="tnum mt-3 space-y-2 text-sm">
               <div className="flex justify-between"><dt className="text-slate-400">PSI (train vs test)</dt><dd className="font-bold">{metrics.psi.toFixed(3)} · {psiLabel}</dd></div>
               <div className="flex justify-between"><dt className="text-slate-400">Train / Val / Test</dt><dd className="font-semibold">{metrics.n_train} / {metrics.n_val} / {metrics.n_test}</dd></div>
@@ -176,29 +176,29 @@ export default function SimulatorPage() {
         </div>
       </div>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Fairness audit">
-        <h2 className="font-bold text-[#F8FAFC]">Fairness &amp; observability audit</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Fairness audit">
+        <h2 className="font-bold text-[#171715]">Fairness &amp; observability audit</h2>
         <p className="text-[12px] text-slate-400">Coverage and risk distribution by DISCOM, exposing sparse-telemetry assets so missing data is never read as health.</p>
         <FairnessAudit />
       </section>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Alert fatigue guard">
-        <h2 className="font-bold text-[#F8FAFC]">Deduplicated alert feed</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Alert fatigue guard">
+        <h2 className="font-bold text-[#171715]">Deduplicated alert feed</h2>
         <AlertFatigue />
       </section>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Shadow comparison">
-        <h2 className="font-bold text-[#F8FAFC]">Shadow-mode disagreement matrix</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Shadow comparison">
+        <h2 className="font-bold text-[#171715]">Shadow-mode disagreement matrix</h2>
         <ShadowComparisonPanel />
       </section>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Cost ledger">
-        <h2 className="font-bold text-[#F8FAFC]">Realised vs. projected cost ledger</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Cost ledger">
+        <h2 className="font-bold text-[#171715]">Realised vs. projected cost ledger</h2>
         <CostLedgerPanel />
       </section>
 
-      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Synthetic data">
-        <h2 className="font-bold text-[#F8FAFC]">Generate fresh Odisha demo dataset</h2>
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Synthetic data">
+        <h2 className="font-bold text-[#171715]">Generate fresh Odisha demo dataset</h2>
         <SyntheticGenerator />
       </section>
 

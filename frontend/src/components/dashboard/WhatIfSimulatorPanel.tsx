@@ -87,13 +87,13 @@ export default function WhatIfSimulatorPanel() {
         onChange={(e) => set(Number(e.target.value))}
         className="mt-1 block w-full accent-emerald-400"
       />
-      <span className="tnum text-sm font-bold text-[#F8FAFC]">{display}</span>
+      <span className="tnum text-sm font-bold text-[#171715]">{display}</span>
     </div>
   );
 
   return (
-    <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="What-if ROI simulator">
-      <h3 className="text-base font-bold text-[#F8FAFC]">Pilot ROI — What-If Simulator</h3>
+    <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="What-if ROI simulator">
+      <h3 className="text-base font-bold text-[#171715]">Pilot ROI — What-If Simulator</h3>
       <p className="mt-1 text-[13px] text-slate-400">
         <strong>Model outputs</strong> (risk distribution, sample fleet of {N_ASSETS} DTRs) are kept
         separate from your <strong>editable financial assumptions</strong> below. {live ? "Live backend simulation active." : "Showing instant local calculation (backend offline)."}
@@ -115,7 +115,7 @@ export default function WhatIfSimulatorPanel() {
         ].map((c) => (
           <div key={c.label} className="rounded-lg bg-white/[0.03] p-3">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">{c.label}</p>
-            <p className="tnum mt-1 text-lg font-bold text-[#F8FAFC]">{c.value}</p>
+            <p className="tnum mt-1 text-lg font-bold text-[#171715]">{c.value}</p>
           </div>
         ))}
       </div>

@@ -11,8 +11,8 @@ export default function CostLedgerPanel() {
   return (
     <div className="space-y-2">
       <div className="flex gap-2">
-        <input value={dtrId} onChange={(e) => setDtrId(e.target.value)} placeholder="DTR id" className="rounded border border-white/15 bg-[#0D1424] px-2 py-1 text-xs" />
-        <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Actual cost" className="rounded border border-white/15 bg-[#0D1424] px-2 py-1 text-xs" />
+        <input value={dtrId} onChange={(e) => setDtrId(e.target.value)} placeholder="DTR id" className="rounded border border-white/15 bg-[#FFFFFF] px-2 py-1 text-xs" />
+        <input value={cost} onChange={(e) => setCost(e.target.value)} placeholder="Actual cost" className="rounded border border-white/15 bg-[#FFFFFF] px-2 py-1 text-xs" />
         <button onClick={async () => { if (!dtrId || !cost) return; await api.closeWorkOrder(dtrId, Number(cost)); setDtrId(""); setCost(""); load(); }} className="rounded bg-emerald-500/20 px-2 py-1 text-xs text-champagne">Close WO</button>
       </div>
       <table className="w-full text-xs">

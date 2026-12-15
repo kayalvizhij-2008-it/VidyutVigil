@@ -36,7 +36,7 @@ export default function ScrollStory() {
     <section className="container py-20">
       <h2 className="font-display text-3xl font-bold mb-8 gradient-text">Scroll-driven story</h2>
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="sticky top-24 h-[420px] rounded-2xl overflow-hidden border border-[#2A2A26]">
+        <div className="sticky top-24 h-[420px] rounded-2xl overflow-hidden border border-[#E3DFD5]">
           <SceneCanvas scene={SCENES[active].id} />
         </div>
         <div className="space-y-24">
@@ -49,7 +49,7 @@ export default function ScrollStory() {
                 className="card p-6"
               >
                 <div className="text-xs font-semibold uppercase tracking-wide text-champagne">{s.title}</div>
-                <p className="mt-3 text-[#A6B1AA]">{s.body}</p>
+                <p className="mt-3 text-[#57534E]">{s.body}</p>
               </motion.div>
             </div>
           ))}
@@ -57,7 +57,7 @@ export default function ScrollStory() {
       </div>
       <div className="mt-6 flex gap-2 justify-center">
         {SCENES.map((s, i) => (
-          <span key={s.id} className={`h-2 w-2 rounded-full ${i === active ? "bg-emerald-500" : "bg-[#2A2A26]"}`} />
+          <span key={s.id} className={`h-2 w-2 rounded-full ${i === active ? "bg-emerald-500" : "bg-[#E3DFD5]"}`} />
         ))}
       </div>
     </section>

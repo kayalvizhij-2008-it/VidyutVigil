@@ -7,7 +7,7 @@ import * as THREE from "three";
 type Variant = "healthy" | "overloaded" | "critical";
 
 const PALETTE: Record<Variant, { tank: string; accent: string; light: string; env: string }> = {
-  healthy: { tank: "#1F3B2F", accent: "#16A34A", light: "#20A879", env: "#101713" },
+  healthy: { tank: "#1F3B2F", accent: "#16A34A", light: "#20A879", env: "#F8F7F4" },
   overloaded: { tank: "#3B2F1F", accent: "#D97706", light: "#E7A84C", env: "#1A1410" },
   critical: { tank: "#3B1F1F", accent: "#DC2626", light: "#E66C54", env: "#1A1010" },
 };
@@ -38,7 +38,7 @@ function Transformer({ variant }: { variant: Variant }) {
       ))}
       <mesh position={[0, -0.65, 0]}>
         <boxGeometry args={[1.6, 0.12, 1.0]} />
-        <meshStandardMaterial color="#0A0F0C" metalness={0.4} roughness={0.6} />
+        <meshStandardMaterial color="#F1EFE9" metalness={0.4} roughness={0.6} />
       </mesh>
     </group>
   );
@@ -47,7 +47,7 @@ function Transformer({ variant }: { variant: Variant }) {
 export default function TransformerScenario({ variant, label }: { variant: Variant; label: string }) {
   const p = PALETTE[variant];
   return (
-    <div className="relative h-[320px] rounded-2xl overflow-hidden border border-[#2A2A26] bg-[#101713]">
+    <div className="relative h-[320px] rounded-2xl overflow-hidden border border-[#E3DFD5] bg-[#F8F7F4]">
       <Canvas camera={{ position: [2.6, 1.6, 3.2], fov: 40 }} dpr={[1, 2]} gl={{ antialias: true, alpha: true }}>
         <color attach="background" args={[p.env]} />
         <ambientLight intensity={0.35} />

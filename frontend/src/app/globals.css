@@ -1,14 +1,14 @@
 :root {
-  --bg: #101713;
-  --bg-elev: #142A20;
-  --card: #191917;
-  --surface: #22221F;
-  --border: #2A2A26;
-  --ink: #F5F2E9;
-  --ink-2: #A6B1AA;
-  --accent: #20A879;
-  --accent-2: #D8BB83;
-  --accent-3: #B97850;
+  --bg: #F8F7F4;
+  --bg-elev: #FFFFFF;
+  --card: #FFFFFF;
+  --surface: #F1EFE9;
+  --border: #E3DFD5;
+  --ink: #171715;
+  --ink-2: #57534E;
+  --accent: #7C3AED;
+  --accent-2: #EC4899;
+  --accent-3: #FBBF24;
   --risk-low: #16A34A;
   --risk-mid: #D97706;
   --risk-high: #DC2626;
@@ -28,41 +28,32 @@ body {
 .tnum { font-variant-numeric: tabular-nums; }
 .font-display { font-family: var(--font-display), system-ui, sans-serif; }
 
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 
 .card {
-  background: linear-gradient(180deg, rgba(25,25,23,0.9), rgba(16,23,19,0.9));
+  background: #FFFFFF;
   border: 1px solid var(--border);
   border-radius: 16px;
-  box-shadow: 0 10px 40px -20px rgba(0,0,0,0.6);
+  box-shadow: 0 10px 40px -20px rgba(0,0,0,0.12);
 }
 
 .glass {
-  background: rgba(20,42,32,0.45);
+  background: rgba(255,255,255,0.7);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(216,187,131,0.18);
+  border: 1px solid rgba(124,58,237,0.18);
   border-radius: 16px;
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, #20A879, #D8BB83, #B97850);
+  background: linear-gradient(120deg, #7C3AED, #EC4899, #FBBF24, #22D3EE);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.glow {
-  box-shadow: 0 0 40px -10px rgba(32,168,121,0.45);
-}
+.glow { box-shadow: 0 0 40px -10px rgba(124,58,237,0.35); }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
-
-@media (max-width: 640px) {
-  .container { padding: 0 16px; }
-}
+@media (max-width: 640px) { .container { padding: 0 16px; } }

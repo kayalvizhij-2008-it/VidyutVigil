@@ -14,17 +14,17 @@ export default function OutagesPage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-[#F8FAFC]">Outage correlation</h1>
+      <h1 className="text-2xl font-bold text-[#171715]">Outage correlation</h1>
       <p className="text-sm text-slate-400">High-risk DTRs on or adjacent to active feeder faults.</p>
       <div className="flex gap-2">
-        <input value={feeder} onChange={(e) => setFeeder(e.target.value)} placeholder="Feeder name" className="rounded border border-white/15 bg-[#0D1424] px-3 py-1.5 text-sm" />
+        <input value={feeder} onChange={(e) => setFeeder(e.target.value)} placeholder="Feeder name" className="rounded border border-white/15 bg-[#FFFFFF] px-3 py-1.5 text-sm" />
         <button onClick={async () => { if (!feeder) return; await api.simulateOutage(feeder); toast("Outage simulated"); load(); }} className="rounded bg-emerald-500/20 px-3 py-1.5 text-sm text-champagne">Simulate event</button>
       </div>
       <div className="grid gap-3">
         {(data?.events ?? []).map((e, i) => (
-          <div key={i} className="rounded-xl border border-white/10 bg-[#0D1424] p-4">
+          <div key={i} className="rounded-xl border border-white/10 bg-[#FFFFFF] p-4">
             <div className="flex items-center justify-between">
-              <span className="font-semibold text-[#F8FAFC]">{e.feeder}</span>
+              <span className="font-semibold text-[#171715]">{e.feeder}</span>
               <span className="text-xs text-slate-400">{e.status} · {e.total_dtrs} DTRs</span>
             </div>
             <p className="mt-2 text-sm text-red-300">High-risk: {e.high_risk_dtrs.join(", ") || "none"}</p>

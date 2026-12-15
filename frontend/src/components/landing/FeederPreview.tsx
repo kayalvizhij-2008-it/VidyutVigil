@@ -82,7 +82,7 @@ export default function FeederPreview() {
             onClick={() => setActiveId(s.id)}
             className={`rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors ${
               activeId === s.id
-                ? "border-champagne bg-emerald-400 text-[#070B14]"
+                ? "border-champagne bg-emerald-400 text-[#F8F7F4]"
                 : "border-white/15 bg-white/[0.03] text-slate-300 hover:border-white/30"
             }`}
           >
@@ -121,14 +121,14 @@ export default function FeederPreview() {
         </div>
 
         <div className="grid grid-cols-2 gap-3 lg:col-span-2">
-          <div className="lift rounded-xl border border-white/10 bg-[#0D1424] p-4">
+          <div className="lift rounded-xl border border-white/10 bg-[#FFFFFF] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">30-day failure risk</p>
             <p className={`tnum mt-1 text-2xl font-bold ${derived.risk >= 0.7 ? "text-red-400" : derived.risk >= 0.45 ? "text-amber-400" : "text-emerald-400"}`}>
               {formatProbability(derived.risk)}
             </p>
             <p className="text-[12px] text-slate-500">{state.faults30d} fault event(s) / 30 d</p>
           </div>
-          <div className="lift rounded-xl border border-white/10 bg-[#0D1424] p-4">
+          <div className="lift rounded-xl border border-white/10 bg-[#FFFFFF] p-4">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Health Index</p>
             <p className="tnum mt-1 text-2xl font-bold text-slate-50">{derived.health}<span className="text-base text-slate-500">/100</span></p>
             <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/10">

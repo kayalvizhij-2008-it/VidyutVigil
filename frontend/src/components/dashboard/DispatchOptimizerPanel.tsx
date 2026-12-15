@@ -137,7 +137,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
   }
 
   return (
-    <section className="rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Crew and spare optimiser">
+    <section className="rounded-xl border border-white/10 bg-[#FFFFFF] p-5 shadow-sm" aria-label="Crew and spare optimiser">
       <div className="flex flex-wrap items-end gap-5">
         <div>
           <label htmlFor="crew-days" className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">
@@ -163,7 +163,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
         </div>
         <button
           type="button" onClick={run} disabled={loading}
-          className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#070B14] hover:bg-champagne disabled:opacity-50"
+          className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#F8F7F4] hover:bg-champagne disabled:opacity-50"
         >
           {loading ? "Optimising…" : "Run optimiser"}
         </button>
@@ -179,7 +179,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
       <p className="mt-3 text-[13px] text-slate-400">
         Ranking rule: <span className="font-medium">EV = p<sub>fail,30d</sub> × Δrisk<sub>mitigation</sub> × C<sub>failure+outage</sub> − C<sub>action</sub></span>,
         greedily scheduled within crew-day &amp; spare-DTR constraints.{" "}
-        <span className="tnum font-semibold text-[#F8FAFC]">
+        <span className="tnum font-semibold text-[#171715]">
           Scheduled: {shown.total_actions} · Crew used: {shown.total_crew_days_used}/{crewDays} · Portfolio EV: {formatINR(totalEv)}
         </span>
       </p>
@@ -260,8 +260,8 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
         </p>
       )}
       {shown.crew_routes && shown.crew_routes.length > 0 && (
-        <div className="mt-4 rounded-lg border border-white/5 bg-[#070B14] p-3">
-          <h3 className="text-sm font-semibold text-[#F8FAFC]">Crew routes (travel-time aware)</h3>
+        <div className="mt-4 rounded-lg border border-white/5 bg-[#F8F7F4] p-3">
+          <h3 className="text-sm font-semibold text-[#171715]">Crew routes (travel-time aware)</h3>
           {shown.crew_routes.map((r) => (
             <div key={r.crew} className="mt-2 text-[12px] text-slate-300">
               <span className="font-semibold text-champagne">{r.crew}</span> — {r.total_route_km} km, {r.estimated_shift_hours} h shift
