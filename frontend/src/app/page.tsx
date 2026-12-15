@@ -6,6 +6,8 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import HeroScene from "@/components/three/HeroScene";
 import ScrollStory from "@/components/landing/ScrollStory";
+import TransformerScenario from "@/components/three/TransformerScenario";
+import AtmosphericBg from "@/components/three/AtmosphericBg";
 import { MOCK_DTRS } from "@/lib/mock";
 import { formatINR, formatProbability } from "@/lib/format";
 
@@ -41,6 +43,7 @@ export default function LandingPage() {
 
   return (
     <main className="min-h-screen bg-[#101713] text-[#F5F2E9] overflow-x-hidden">
+      <AtmosphericBg />
       {/* Hero */}
       <section className="relative h-screen w-full overflow-hidden">
         <HeroSceneDynamic />
@@ -85,6 +88,16 @@ export default function LandingPage() {
       </section>
 
       <ScrollStory />
+
+      {/* Three scenarios */}
+      <section className="container py-20">
+        <h2 className="font-display text-3xl font-bold mb-8 gradient-text">Three operating scenarios</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          <TransformerScenario variant="healthy" label="Healthy · Routine Watch" />
+          <TransformerScenario variant="overloaded" label="Overloaded · Load Balancing" />
+          <TransformerScenario variant="critical" label="High-risk · Priority Swap" />
+        </div>
+      </section>
 
       {/* Reactive vs Predictive slider */}
       <section className="container py-20">
