@@ -226,7 +226,7 @@ async def get_dtr(dtr_id: str, db: Session = Depends(get_db)):
         health_score=int(r.health_index or 50),
         anomaly_score=0.0,
         nlp_tags=nlp_tags,
-        shap_drivers=_shap_proxy(p_fail),
+        shap_drivers=_shap_for(r, p_fail),
         recommended_actions=[action],
         recommendation=action if p_fail >= 0.45 else None,
         expected_net_value=ev,
