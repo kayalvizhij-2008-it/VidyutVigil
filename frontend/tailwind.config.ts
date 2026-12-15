@@ -1,24 +1,27 @@
 import type { Config } from "tailwindcss";
 
-/** Precision Grid Telemetry palette — see globals.css for rationale. */
 export default {
   content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       fontFamily: {
-        sans: ["var(--font-sans)", "ui-sans-system", "system-ui", "sans-serif"],
-        serif: ["var(--font-serif)", "ui-serif", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
-        ink: "#070B14",
-        card: "#0D1424",
-        raised: "#131C31",
-        power: {
-          cyan: "#06B6D4",
-          emerald: "#10B981",
-          amber: "#F59E0B",
-          crimson: "#EF4444",
-        },
+        obsidian: "#101713",
+        forest: "#142A20",
+        emerald: { DEFAULT: "#20A879", dark: "#15803D" },
+        mint: "#9ADCC0",
+        champagne: "#D8BB83",
+        ivory: "#F5F2E9",
+        copper: "#B97850",
+        stone: "#A6B1AA",
+        risk: { low: "#16A34A", mid: "#D97706", high: "#DC2626" },
+      },
+      boxShadow: {
+        glow: "0 0 40px -10px rgba(32,168,121,0.45)",
+        card: "0 10px 40px -20px rgba(0,0,0,0.6)",
       },
     },
   },

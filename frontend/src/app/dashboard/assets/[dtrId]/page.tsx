@@ -59,7 +59,7 @@ function HighlightedNotes({ text }: { text: string }) {
 function cueCls(cue: string): string {
   const c = cue.toLowerCase();
   if (c.includes("oil")) return "border-amber-400/30 bg-amber-400/10 text-amber-200";
-  if (c.includes("phase")) return "border-cyan-400/30 bg-cyan-400/10 text-cyan-200";
+  if (c.includes("phase")) return "border-emerald-400/30 bg-emerald-400/10 text-emerald-200";
   if (c.includes("fuse") || c.includes("trip")) return "border-red-400/30 bg-red-400/10 text-red-200";
   if (c.includes("bushing") || c.includes("jumper")) return "border-violet-400/30 bg-violet-400/10 text-violet-200";
   if (c.includes("earth")) return "border-emerald-400/30 bg-emerald-400/10 text-emerald-200";
@@ -143,7 +143,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Link href="/dashboard/dispatch" className="text-[13px] font-semibold text-cyan-300 hover:underline">
+      <Link href="/dashboard/dispatch" className="text-[13px] font-semibold text-champagne hover:underline">
         ← Back to dispatch queue
       </Link>
       <div className="mt-2 flex flex-wrap items-baseline gap-3">
@@ -185,7 +185,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
             <div className="flex justify-between"><dt className="text-slate-400">Anomaly score (IF)</dt><dd className="tnum font-semibold">{dtr.anomaly_score.toFixed(2)}</dd></div>
           </dl>
           {dtr.recommendation && (
-            <p className="mt-4 rounded-lg bg-cyan-400 px-3 py-2.5 text-sm text-[#070B14]">
+            <p className="mt-4 rounded-lg bg-emerald-400 px-3 py-2.5 text-sm text-[#070B14]">
               <span className="font-semibold">{dtr.recommendation}</span>
               {dtr.expected_net_value != null && (
                 <span className="tnum block text-[13px] text-slate-300">Expected net value {formatINR(dtr.expected_net_value)}</span>
@@ -236,7 +236,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
           <ul className="mt-2 space-y-2 text-sm">
             {twins.map((t) => (
               <li key={t.dtr_id} className="flex items-center justify-between rounded border border-white/5 px-3 py-2">
-                <span className="font-mono text-xs text-cyan-300">{t.dtr_id}</span>
+                <span className="font-mono text-xs text-champagne">{t.dtr_id}</span>
                 <span className="text-slate-400">sim {t.similarity} · {t.outcome}</span>
                 <span className="text-[11px] text-emerald-300">{t.recommended_action}</span>
               </li>
@@ -308,7 +308,7 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
                 {idx < timeline.length - 1 && <span className="absolute left-[5px] top-4 h-full w-px bg-white/10" aria-hidden />}
                 <span
                   className={`mt-1.5 h-[11px] w-[11px] shrink-0 rounded-full border-2 ${
-                    e.kind === "fault" ? "border-red-400 bg-red-400/30" : e.kind === "visit" ? "border-cyan-400 bg-cyan-400/30" : "border-emerald-400 bg-emerald-400/30"
+                    e.kind === "fault" ? "border-red-400 bg-red-400/30" : e.kind === "visit" ? "border-emerald-400 bg-emerald-400/30" : "border-emerald-400 bg-emerald-400/30"
                   }`}
                   aria-hidden
                 />

@@ -10,8 +10,8 @@ export default function AlertFatigue() {
   return (
     <div className="space-y-2">
       <div className="flex items-center gap-2">
-        <button onClick={() => setRaw(true)} className={`rounded px-2 py-1 text-xs ${raw ? "bg-cyan-500/20 text-cyan-300" : "text-slate-400"}`}>All raw signals</button>
-        <button onClick={() => setRaw(false)} className={`rounded px-2 py-1 text-xs ${!raw ? "bg-cyan-500/20 text-cyan-300" : "text-slate-400"}`}>Alert fatigue guard active</button>
+        <button onClick={() => setRaw(true)} className={`rounded px-2 py-1 text-xs ${raw ? "bg-emerald-500/20 text-champagne" : "text-slate-400"}`}>All raw signals</button>
+        <button onClick={() => setRaw(false)} className={`rounded px-2 py-1 text-xs ${!raw ? "bg-emerald-500/20 text-champagne" : "text-slate-400"}`}>Alert fatigue guard active</button>
       </div>
       <p className="text-sm text-slate-300">
         Raw: {data.raw_alert_count} · Deduplicated: {data.deduplicated_count} · Suppressed: {data.suppressed_count}

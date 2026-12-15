@@ -18,7 +18,7 @@ export default function OutagesPage() {
       <p className="text-sm text-slate-400">High-risk DTRs on or adjacent to active feeder faults.</p>
       <div className="flex gap-2">
         <input value={feeder} onChange={(e) => setFeeder(e.target.value)} placeholder="Feeder name" className="rounded border border-white/15 bg-[#0D1424] px-3 py-1.5 text-sm" />
-        <button onClick={async () => { if (!feeder) return; await api.simulateOutage(feeder); toast("Outage simulated"); load(); }} className="rounded bg-cyan-500/20 px-3 py-1.5 text-sm text-cyan-300">Simulate event</button>
+        <button onClick={async () => { if (!feeder) return; await api.simulateOutage(feeder); toast("Outage simulated"); load(); }} className="rounded bg-emerald-500/20 px-3 py-1.5 text-sm text-champagne">Simulate event</button>
       </div>
       <div className="grid gap-3">
         {(data?.events ?? []).map((e, i) => (

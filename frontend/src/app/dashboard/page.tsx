@@ -150,7 +150,7 @@ export default function DashboardOverviewPage() {
         <button
           type="button"
           onClick={() => setBriefOpen(true)}
-          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2 text-sm font-bold text-[#070B14] transition-colors hover:bg-cyan-300"
+          className="ml-auto inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#070B14] transition-colors hover:bg-champagne"
         >
           <FileText className="h-4 w-4" aria-hidden />
           Generate Sub-Division O&amp;M Brief
@@ -171,7 +171,7 @@ export default function DashboardOverviewPage() {
             onClick={() => { setDiscom(c); setCircleFilter(null); setFeederFilter(null); setDivisionFilter(null); }}
             className={`tnum rounded-full border px-3 py-1.5 text-[12px] font-bold transition-colors ${
               discom === c
-                ? "border-cyan-300 bg-cyan-400 text-[#070B14]"
+                ? "border-champagne bg-emerald-400 text-[#070B14]"
                 : "border-white/15 bg-white/[0.03] text-slate-300 hover:border-white/30"
             }`}
           >
@@ -198,7 +198,7 @@ export default function DashboardOverviewPage() {
           <button
             type="button"
             onClick={() => { setCircleFilter(null); setFeederFilter(null); }}
-            className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-[11px] font-bold text-cyan-300 hover:bg-cyan-400/20"
+            className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-bold text-champagne hover:bg-emerald-400/20"
           >
             Clear circle/feeder ✕
           </button>
@@ -215,7 +215,7 @@ export default function DashboardOverviewPage() {
           <h2 className="font-bold text-[#F8FAFC]">30-day failure risk by division</h2>
           <p className="text-[12px] text-slate-400">
             Count of DTRs per risk tier (High ≥70% · Medium 45–70% · Low &lt;45%).{" "}
-            <strong className="text-cyan-300">Click a bar to filter the urgent alerts below.</strong>
+            <strong className="text-champagne">Click a bar to filter the urgent alerts below.</strong>
           </p>
           <div className="mt-3 h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -298,7 +298,7 @@ export default function DashboardOverviewPage() {
             <button
               type="button"
               onClick={() => setDivisionFilter(null)}
-              className="tnum inline-flex items-center gap-1.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-[12px] font-bold text-cyan-300 hover:bg-cyan-400/20"
+              className="tnum inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[12px] font-bold text-champagne hover:bg-emerald-400/20"
               aria-label={`Clear division filter ${divisionFilter}`}
             >
               {divisionFilter} ✕ clear
@@ -308,7 +308,7 @@ export default function DashboardOverviewPage() {
         <div className="mt-3 divide-y divide-white/5">
           {alerts.map((d) => (
             <div key={d.dtr_id} className="flex flex-wrap items-center gap-3 py-2.5 text-sm">
-              <Link href={`/dashboard/assets/${d.dtr_id}`} className="font-mono text-[13px] font-bold text-cyan-300 hover:underline">
+              <Link href={`/dashboard/assets/${d.dtr_id}`} className="font-mono text-[13px] font-bold text-champagne hover:underline">
                 {d.dtr_id}
               </Link>
               <span className="text-slate-400">{d.division} · {d.feeder}</span>
@@ -330,7 +330,7 @@ export default function DashboardOverviewPage() {
         <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Sub-division O&M brief" onMouseDown={() => setBriefOpen(false)}>
           <div className="w-full max-w-2xl rounded-2xl border border-white/15 bg-[#0D1424] shadow-2xl" onMouseDown={(e) => e.stopPropagation()}>
             <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3.5">
-              <FileText className="h-4 w-4 text-cyan-300" aria-hidden />
+              <FileText className="h-4 w-4 text-champagne" aria-hidden />
               <h3 className="font-bold text-slate-50">Sub-Division O&amp;M Brief — {discom}</h3>
               <button type="button" onClick={() => setBriefOpen(false)} aria-label="Close brief" className="ml-auto text-slate-500 hover:text-slate-200">
                 <X className="h-5 w-5" aria-hidden />
@@ -338,7 +338,7 @@ export default function DashboardOverviewPage() {
             </div>
             <pre className="tnum max-h-[52vh] overflow-y-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-300">{briefText}</pre>
             <div className="flex flex-wrap gap-2 border-t border-white/10 px-5 py-3.5">
-              <button type="button" onClick={copyBrief} className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2 text-sm font-bold text-[#070B14] hover:bg-cyan-300">
+              <button type="button" onClick={copyBrief} className="inline-flex items-center gap-2 rounded-lg bg-emerald-400 px-4 py-2 text-sm font-bold text-[#070B14] hover:bg-champagne">
                 <ClipboardCopy className="h-4 w-4" aria-hidden /> Copy brief
               </button>
               <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-slate-200 hover:bg-white/5">

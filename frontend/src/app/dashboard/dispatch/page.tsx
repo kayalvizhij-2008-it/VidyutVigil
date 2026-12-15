@@ -142,11 +142,11 @@ export default function DispatchPage() {
               <tr
                 key={d.dtr_id}
                 onClick={() => setSelected(d)}
-                className={`cursor-pointer border-b border-white/5 transition-colors hover:bg-cyan-400/[0.06] ${selected?.dtr_id === d.dtr_id ? "bg-cyan-400/[0.08]" : ""}`}
+                className={`cursor-pointer border-b border-white/5 transition-colors hover:bg-emerald-400/[0.06] ${selected?.dtr_id === d.dtr_id ? "bg-emerald-400/[0.08]" : ""}`}
                 aria-label={`Open work-order inspector for ${d.dtr_id}`}
               >
                 <td className="px-4 py-2.5">
-                  <Link href={`/dashboard/assets/${d.dtr_id}`} onClick={(e) => e.stopPropagation()} className="font-mono text-[12px] font-bold text-cyan-300 hover:underline">
+                  <Link href={`/dashboard/assets/${d.dtr_id}`} onClick={(e) => e.stopPropagation()} className="font-mono text-[12px] font-bold text-champagne hover:underline">
                     {d.dtr_id}
                   </Link>
                 </td>
@@ -209,7 +209,7 @@ export default function DispatchPage() {
               </div>
 
               <section aria-label="Top SHAP drivers">
-                <h3 className="text-[12px] font-bold uppercase tracking-wide text-cyan-300">Why this DTR — top SHAP drivers</h3>
+                <h3 className="text-[12px] font-bold uppercase tracking-wide text-champagne">Why this DTR — top SHAP drivers</h3>
                 <ul className="mt-2 space-y-1.5">
                   {selected.shap_drivers.slice(0, 3).map((s) => (
                     <li key={s.feature} className="rounded-lg bg-white/[0.03] px-3 py-2 text-[13px] text-slate-300">{shapPlainEnglish(s)}</li>
@@ -219,7 +219,7 @@ export default function DispatchPage() {
               </section>
 
               <section aria-label="Technician note tags">
-                <h3 className="text-[12px] font-bold uppercase tracking-wide text-cyan-300">Technician-note NLP tags</h3>
+                <h3 className="text-[12px] font-bold uppercase tracking-wide text-champagne">Technician-note NLP tags</h3>
                 {selected.maintenance_notes && (
                   <p className="mt-2 rounded-lg bg-white/[0.03] px-3 py-2 text-[13px] italic leading-relaxed text-slate-300">“{selected.maintenance_notes}”</p>
                 )}
@@ -233,11 +233,11 @@ export default function DispatchPage() {
               </section>
 
               <section aria-label="Recommended field checklist">
-                <h3 className="text-[12px] font-bold uppercase tracking-wide text-cyan-300">Recommended field checklist</h3>
+                <h3 className="text-[12px] font-bold uppercase tracking-wide text-champagne">Recommended field checklist</h3>
                 <p className="mt-1 text-[13px] font-semibold text-slate-200">{selected.recommendation ?? selected.recommended_actions[0]}</p>
                 <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-slate-400">
                   {checklistFor(selected).map((item) => (
-                    <li key={item} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" aria-hidden />{item}</li>
+                    <li key={item} className="flex gap-2"><span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" aria-hidden />{item}</li>
                   ))}
                 </ul>
               </section>
@@ -261,7 +261,7 @@ export default function DispatchPage() {
                       ? `Work order for ${selected.dtr_id} approved (human-in-the-loop)`
                       : `Approval withdrawn for ${selected.dtr_id}`);
                   }}
-                  className="h-4 w-4 accent-cyan-400"
+                  className="h-4 w-4 accent-emerald-400"
                 />
                 Approve work order
               </label>

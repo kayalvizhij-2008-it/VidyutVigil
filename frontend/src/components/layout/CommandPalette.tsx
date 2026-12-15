@@ -102,7 +102,7 @@ export default function CommandPalette() {
         onKeyDown={onKeyDown}
       >
         <label className="flex items-center gap-2.5 border-b border-white/10 px-4 py-3">
-          <Search className="h-4 w-4 text-cyan-400" aria-hidden />
+          <Search className="h-4 w-4 text-emerald-400" aria-hidden />
           <input
             ref={inputRef}
             value={query}
@@ -125,9 +125,9 @@ export default function CommandPalette() {
                 aria-selected={active}
                 onMouseEnter={() => setCursor(i)}
                 onClick={() => go(item)}
-                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${active ? "bg-cyan-400/10 text-slate-50" : "text-slate-300"}`}
+                className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${active ? "bg-emerald-400/10 text-slate-50" : "text-slate-300"}`}
               >
-                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-cyan-300" : "text-slate-500"}`} aria-hidden />
+                <Icon className={`h-4 w-4 shrink-0 ${active ? "text-champagne" : "text-slate-500"}`} aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-mono text-[13px] font-bold">{item.title}</span>
                   <span className="tnum block truncate text-[12px] text-slate-500">{item.sub}</span>

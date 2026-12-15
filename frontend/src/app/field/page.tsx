@@ -20,7 +20,7 @@ export default function FieldPage() {
       <textarea value={note} onChange={(e) => setNote(e.target.value)} placeholder="Notes" className="w-full rounded border border-white/15 bg-[#0D1424] px-3 py-2" />
       <div className="grid grid-cols-3 gap-2">
         <button onClick={() => act("arrived")} className="rounded bg-amber-500/20 py-3 text-amber-300">Arrived</button>
-        <button onClick={() => act("started")} className="rounded bg-cyan-500/20 py-3 text-cyan-300">Started</button>
+        <button onClick={() => act("started")} className="rounded bg-emerald-500/20 py-3 text-champagne">Started</button>
         <button onClick={() => act("done")} className="rounded bg-emerald-500/20 py-3 text-emerald-300">Done</button>
       </div>
     </div>

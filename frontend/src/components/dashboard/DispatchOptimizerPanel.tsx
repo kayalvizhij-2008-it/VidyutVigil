@@ -146,7 +146,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
           <input
             id="crew-days" type="range" min={0} max={60} step={1} value={crewDays}
             onChange={(e) => { setCrewDays(Number(e.target.value)); setPlan(null); }}
-            className="mt-1 block w-56 accent-cyan-400"
+            className="mt-1 block w-56 accent-emerald-400"
           />
           <span className="tnum text-sm font-bold">{crewDays} crew-days</span>
         </div>
@@ -157,13 +157,13 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
           <input
             id="spares" type="range" min={0} max={10} step={1} value={spares}
             onChange={(e) => { setSpares(Number(e.target.value)); setPlan(null); }}
-            className="mt-1 block w-44 accent-cyan-400"
+            className="mt-1 block w-44 accent-emerald-400"
           />
           <span className="tnum text-sm font-bold">{spares} spare DTR{spares === 1 ? "" : "s"}</span>
         </div>
         <button
           type="button" onClick={run} disabled={loading}
-          className="rounded-lg bg-cyan-400 px-4 py-2 text-sm font-semibold text-[#070B14] hover:bg-cyan-300 disabled:opacity-50"
+          className="rounded-lg bg-emerald-400 px-4 py-2 text-sm font-semibold text-[#070B14] hover:bg-champagne disabled:opacity-50"
         >
           {loading ? "Optimising…" : "Run optimiser"}
         </button>
@@ -192,12 +192,12 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
           <p className="tnum text-[12px] text-slate-400">
             Scheduled <strong className="text-emerald-300">{shown.total_crew_days_used}/{crewDays} crew-days</strong>
             {" · "}Deferred <strong className="text-amber-300">{shown.deferred.length} DTR(s)</strong>
-            {" · "}Portfolio EV <strong className="text-cyan-300">{formatINR(totalEv)}</strong>
+            {" · "}Portfolio EV <strong className="text-champagne">{formatINR(totalEv)}</strong>
           </p>
         </div>
         <div className="mt-2 flex h-3.5 w-full overflow-hidden rounded-full bg-white/[0.06]" role="img" aria-label={`Crew utilisation ${crewDays ? Math.round((shown.total_crew_days_used / crewDays) * 100) : 0} percent`}>
           <div
-            className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 transition-all duration-500"
+            className="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 transition-all duration-500"
             style={{ width: `${crewDays ? Math.min(100, (shown.total_crew_days_used / crewDays) * 100) : 0}%` }}
           />
           <div className="h-full flex-1 bg-[repeating-linear-gradient(45deg,rgba(245,158,11,0.25),rgba(245,158,11,0.25)_6px,transparent_6px,transparent_12px)]" aria-hidden />
@@ -242,7 +242,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
                           ? `Work order ${a.dtr_id} approved (human-in-the-loop)`
                           : `Approval withdrawn for ${a.dtr_id}`);
                       }}
-                      className="h-4 w-4 accent-cyan-400"
+                      className="h-4 w-4 accent-emerald-400"
                     />
                   </td>
                 </tr>
@@ -264,7 +264,7 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
           <h3 className="text-sm font-semibold text-[#F8FAFC]">Crew routes (travel-time aware)</h3>
           {shown.crew_routes.map((r) => (
             <div key={r.crew} className="mt-2 text-[12px] text-slate-300">
-              <span className="font-semibold text-cyan-300">{r.crew}</span> — {r.total_route_km} km, {r.estimated_shift_hours} h shift
+              <span className="font-semibold text-champagne">{r.crew}</span> — {r.total_route_km} km, {r.estimated_shift_hours} h shift
               <span className="ml-2 font-mono text-[11px] text-slate-500">{r.stops.map((s) => s.dtr_id).join(" → ")}</span>
             </div>
           ))}

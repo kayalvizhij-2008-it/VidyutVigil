@@ -34,12 +34,12 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#070B14]/85 backdrop-blur">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
             <Link href="/" className="flex items-center gap-2.5" aria-label="VidyutVigil home">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-cyan-400 text-[#070B14] shadow-[0_0_18px_rgba(6,182,212,0.45)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500 text-[#070B14] shadow-[0_0_18px_rgba(6,182,212,0.45)]">
                 <Activity className="h-5 w-5" aria-hidden />
               </span>
               <span className="leading-tight">
                 <span className="block text-[15px] font-bold tracking-tight">VidyutVigil</span>
-                <span className="block text-[11px] font-medium text-cyan-300">
+                <span className="block text-[11px] font-medium text-champagne">
                   Predict. Prioritise. Prevent.
                 </span>
               </span>
@@ -52,7 +52,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                   aria-current={isActive(href) ? "page" : undefined}
                   className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium transition-colors ${
                     isActive(href)
-                      ? "bg-cyan-400 text-[#070B14]"
+                      ? "bg-emerald-500 text-[#070B14]"
                       : "text-slate-400 hover:bg-white/5 hover:text-slate-100"
                   }`}
                 >
@@ -64,7 +64,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 className="ml-1 hidden items-center gap-1.5 rounded-md border border-white/10 bg-white/5 px-2.5 py-1.5 text-[12px] text-slate-500 lg:inline-flex"
                 aria-hidden
               >
-                <Search className="h-3.5 w-3.5 text-cyan-400" />
+                <Search className="h-3.5 w-3.5 text-emerald-400" />
                 Jump to…
                 <kbd className="rounded border border-white/15 bg-white/5 px-1 text-[10px] font-semibold text-slate-300">⌘K</kbd>
               </span>

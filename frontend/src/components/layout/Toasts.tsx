@@ -32,12 +32,12 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border border-cyan-400/30 bg-[#131C31]/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur"
+            className="toast-in pointer-events-auto flex items-start gap-2.5 rounded-xl border border-emerald-400/30 bg-[#131C31]/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur"
           >
             {t.kind === "success" ? (
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
             ) : (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-cyan-400" aria-hidden />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" aria-hidden />
             )}
             <p className="flex-1 leading-snug">{t.message}</p>
             <button type="button" onClick={() => dismiss(t.id)} aria-label="Dismiss notification" className="text-slate-500 hover:text-slate-200">

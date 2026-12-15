@@ -68,7 +68,7 @@ export default function FeederPreview() {
   }, [state]);
 
   const priority = priorityFor(derived.risk);
-  const stroke = derived.risk >= 0.7 ? "#EF4444" : derived.risk >= 0.45 ? "#F59E0B" : "#06B6D4";
+  const stroke = derived.risk >= 0.7 ? "#EF4444" : derived.risk >= 0.45 ? "#F59E0B" : "#20A879";
 
   return (
     <div aria-label="Interactive feeder stress preview">
@@ -82,7 +82,7 @@ export default function FeederPreview() {
             onClick={() => setActiveId(s.id)}
             className={`rounded-lg border px-3.5 py-2 text-[13px] font-semibold transition-colors ${
               activeId === s.id
-                ? "border-cyan-300 bg-cyan-400 text-[#070B14]"
+                ? "border-champagne bg-emerald-400 text-[#070B14]"
                 : "border-white/15 bg-white/[0.03] text-slate-300 hover:border-white/30"
             }`}
           >

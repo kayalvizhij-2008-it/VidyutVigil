@@ -284,7 +284,7 @@ export default function TwinPage() {
           <button
             key={s.id} type="button" onClick={() => applyScenario(s)}
             className={`rounded-lg border px-3 py-2 text-[13px] font-semibold transition-colors ${
-              scenarioId === s.id ? "border-cyan-300 bg-cyan-400 text-[#070B14]" : "border-white/15 bg-[#0D1424] text-slate-300 hover:border-white/25"
+              scenarioId === s.id ? "border-champagne bg-emerald-400 text-[#070B14]" : "border-white/15 bg-[#0D1424] text-slate-300 hover:border-white/25"
             }`}
           >
             {s.name}
@@ -304,7 +304,7 @@ export default function TwinPage() {
               {scenario.confidence} confidence
             </span>
             <label className="flex items-center gap-1.5 text-[12px] font-medium text-slate-300">
-              <input type="checkbox" checked={observability} onChange={(e) => setObservability(e.target.checked)} className="h-4 w-4 accent-cyan-400" />
+              <input type="checkbox" checked={observability} onChange={(e) => setObservability(e.target.checked)} className="h-4 w-4 accent-emerald-400" />
               Observability / Data Confidence Lens
             </label>
           </div>
@@ -333,9 +333,9 @@ export default function TwinPage() {
                   <span className={`relative flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-bold shadow-lg backdrop-blur transition-colors ${
                     active
                       ? "border-amber-300 bg-amber-400 text-[#070B14]"
-                      : "border-cyan-300/50 bg-[#0D1424]/85 text-cyan-200 hover:border-cyan-200 hover:bg-[#131C31]"
+                      : "border-champagne/50 bg-[#0D1424]/85 text-emerald-200 hover:border-emerald-200 hover:bg-[#131C31]"
                   }`}>
-                    <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-[#070B14]" : "bg-cyan-300"}`} aria-hidden />
+                    <span className={`h-1.5 w-1.5 rounded-full ${active ? "bg-[#070B14]" : "bg-champagne"}`} aria-hidden />
                     {pin.label}
                   </span>
                 </button>
@@ -355,7 +355,7 @@ export default function TwinPage() {
             {PRESETS.map((p) => (
               <button
                 key={p.id} type="button" onClick={() => setPreset(p.id)}
-                className={`rounded-md px-2.5 py-1.5 text-[12px] font-semibold ${preset === p.id ? "bg-cyan-400 text-[#070B14]" : "bg-white/[0.06] text-slate-300 hover:bg-white/10"}`}
+                className={`rounded-md px-2.5 py-1.5 text-[12px] font-semibold ${preset === p.id ? "bg-emerald-400 text-[#070B14]" : "bg-white/[0.06] text-slate-300 hover:bg-white/10"}`}
               >
                 {p.label}
               </button>
@@ -375,7 +375,7 @@ export default function TwinPage() {
               <button
                 type="button"
                 onClick={() => { if (daysAgo === 0) setDaysAgo(180); setPlaying((p) => !p); }}
-                className="inline-flex items-center gap-1.5 rounded-md bg-cyan-400 px-3 py-1.5 text-[12px] font-bold text-[#070B14] hover:bg-cyan-300"
+                className="inline-flex items-center gap-1.5 rounded-md bg-emerald-400 px-3 py-1.5 text-[12px] font-bold text-[#070B14] hover:bg-champagne"
                 aria-label={playing ? "Pause replay" : "Play 6-month degradation replay"}
               >
                 {playing ? <Pause className="h-3.5 w-3.5" aria-hidden /> : <Play className="h-3.5 w-3.5" aria-hidden />}
@@ -385,7 +385,7 @@ export default function TwinPage() {
               <input
                 id="replay" type="range" min={0} max={180} step={1} value={180 - daysAgo}
                 onChange={(e) => { setPlaying(false); setDaysAgo(180 - Number(e.target.value)); }}
-                className="min-w-[160px] flex-1 accent-cyan-400"
+                className="min-w-[160px] flex-1 accent-emerald-400"
                 aria-valuetext={daysAgo === 0 ? "Today" : `T minus ${daysAgo} days`}
               />
               <span className="tnum text-[12px] font-bold text-slate-200">
@@ -402,7 +402,7 @@ export default function TwinPage() {
           </div>
 
           {observability && (
-            <p className="border-t border-white/10 bg-cyan-400/10 px-4 py-2 text-[12px] text-cyan-200">
+            <p className="border-t border-white/10 bg-emerald-400/10 px-4 py-2 text-[12px] text-emerald-200">
               Observability lens on: bright streamlines = observed load/thermal fields; dimmed zones = imputed/sparse fields (priors, not sensors). Missing telemetry ≠ healthy.
             </p>
           )}
@@ -415,12 +415,12 @@ export default function TwinPage() {
             <div className="mt-4 space-y-4">
               <div>
                 <label htmlFor="load" className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Load factor K (p.u.)</label>
-                <input id="load" type="range" min={30} max={150} step={1} value={loadPct} onChange={(e) => setLoadPct(Number(e.target.value))} className="mt-1 block w-full accent-cyan-400" />
+                <input id="load" type="range" min={30} max={150} step={1} value={loadPct} onChange={(e) => setLoadPct(Number(e.target.value))} className="mt-1 block w-full accent-emerald-400" />
                 <span className="tnum text-sm font-bold">{(loadPct / 100).toFixed(2)} p.u. · {loadPct}% · {(loadPct / 100 * scenario.capacityKva).toFixed(0)} kW on {scenario.capacityKva} kVA</span>
               </div>
               <div>
                 <label htmlFor="amb" className="text-[12px] font-semibold uppercase tracking-wide text-slate-400">Ambient temperature θa</label>
-                <input id="amb" type="range" min={18} max={48} step={1} value={ambient} onChange={(e) => setAmbient(Number(e.target.value))} className="mt-1 block w-full accent-cyan-400" />
+                <input id="amb" type="range" min={18} max={48} step={1} value={ambient} onChange={(e) => setAmbient(Number(e.target.value))} className="mt-1 block w-full accent-emerald-400" />
                 <span className="tnum text-sm font-bold">{ambient}°C</span>
               </div>
               <div>
@@ -478,12 +478,12 @@ export default function TwinPage() {
                 <p>Risk <strong>{mitigated.riskPct.toFixed(0)}%</strong> · Health {mitigated.health}/100</p>
               </div>
             </div>
-            <p className="tnum mt-2 rounded-lg bg-cyan-400/10 px-3 py-2 text-[13px] text-cyan-100" role="status">
+            <p className="tnum mt-2 rounded-lg bg-emerald-400/10 px-3 py-2 text-[13px] text-emerald-100" role="status">
               Mitigation effect: θh <strong>−{Math.max(0, current.theta - mitigated.theta).toFixed(1)}°C</strong> ·
               aging <strong>×{(current.aging / Math.max(mitigated.aging, 1e-6)).toFixed(2)} slower</strong> ·
               30-day risk <strong>−{Math.max(0, current.riskPct - mitigated.riskPct).toFixed(0)} pts</strong> ·
               expected avoided cost <strong>{formatINR(avoidedCost)}</strong>
-              <span className="block text-[11px] text-cyan-300/70">Illustrative ₹5.0L failure + ₹0.8L outage economics; exact drop recomputes live from the sliders.</span>
+              <span className="block text-[11px] text-champagne/70">Illustrative ₹5.0L failure + ₹0.8L outage economics; exact drop recomputes live from the sliders.</span>
             </p>
           </section>
         </div>
@@ -504,7 +504,7 @@ export default function TwinPage() {
               return (
                 <button
                   key={d.feature} type="button" onClick={() => focusZone(zone)} aria-pressed={active}
-                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#070B14]" : "border-cyan-400/30 bg-cyan-400/10 text-cyan-200 hover:bg-cyan-400/20"}`}
+                  className={`rounded-full border px-2.5 py-1 text-[12px] font-semibold transition-colors ${active ? "border-amber-300 bg-amber-400 text-[#070B14]" : "border-emerald-400/30 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/20"}`}
                 >
                   {d.feature} → {ZONE_LABEL[zone]}
                 </button>

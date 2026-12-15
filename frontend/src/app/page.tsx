@@ -1,288 +1,195 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
-import HeroFlowCanvas from "@/components/three/HeroFlowCanvas";
-import FeederPreview from "@/components/landing/FeederPreview";
+import { motion } from "framer-motion";
+import HeroScene from "@/components/three/HeroScene";
+import ScrollStory from "@/components/landing/ScrollStory";
 import { MOCK_DTRS } from "@/lib/mock";
 import { formatINR, formatProbability } from "@/lib/format";
 
-const PILLARS = [
-  {
-    id: "flow",
-    label: "Division Risk Flow",
-    title: "See risk accumulate across divisions & feeders",
-    body: "Every DTR carries a calibrated 30-day failure probability and a 0–100 Health Index. The Command Overview rolls risk up by DISCOM division and feeder so a Sub-Divisional Engineer sees where thermal stress and fault history are concentrating — not just a flat alarm list.",
-    stat: "15 sample DTRs · TPCODL / TPWODL / TPNODL / TPSODL",
-  },
-  {
-    id: "shap",
-    label: "SHAP Explainability",
-    title: "Why is this transformer risky? In engineering language.",
-    body: "TreeSHAP attributions from the gradient-boosted model are translated into plain O&M statements — '3 prior faults in 180 days', 'peak load factor 1.24 p.u. accelerating hot-spot aging' — and coupled to technician-note NLP tags like oil seepage or phase unbalance.",
-    stat: "Top-3 drivers per DTR · IsolationForest anomaly score alongside",
-  },
-  {
-    id: "dispatch",
-    label: "Crew Dispatch Optimisation",
-    title: "The right crew, on the right DTR, this week",
-    body: "High-risk DTRs are mapped to concrete playbooks (Load Balancing & Jumper Check, Oil/Bushing Inspection, Priority Pre-Peak Swap, Routine Watch) and scheduled by Expected Net Value under your weekly crew-day and spare-transformer limits.",
-    stat: "EV = p_fail × Δrisk × C_failure+outage − C_action",
-  },
+const HeroSceneDynamic = dynamic(() => Promise.resolve(HeroScene), { ssr: false });
+
+const STRESS_STATES = [
+  { id: "healthy", label: "Healthy", risk: 0.12, health: 88, priority: "Routine Watch", color: "#16A34A" },
+  { id: "stressed", label: "Stressed", risk: 0.58, health: 52, priority: "Load Balancing", color: "#D97706" },
+  { id: "critical", label: "Critical", risk: 0.86, health: 24, priority: "Priority Swap", color: "#DC2626" },
 ] as const;
 
+const FEATURES = [
+  { title: "Division Risk Flow", body: "Calibrated 30-day failure probability rolled up by DISCOM division and feeder." },
+  { title: "SHAP Explainability", body: "TreeSHAP drivers translated into plain O&M language with technician-note NLP tags." },
+  { title: "Crew Dispatch Optimisation", body: "Schedule by Expected Net Value under crew-day and spare-transformer limits." },
+  { title: "Confidence Decay", body: "Time-decayed observability with a clear re-inspect-by date." },
+  { title: "Operational Twins", body: "Nearest-neighbour DTR families and proven peer mitigations." },
+  { title: "Alert Fatigue Guard", body: "Feeder and time-window deduplication with noise-reduction stats." },
+];
+
 export default function LandingPage() {
-  const [active, setActive] = useState<(typeof PILLARS)[number]["id"]>("flow");
-  const [split, setSplit] = useState(50); // Before/After comparison divider (% from left)
+  const [active, setActive] = useState<(typeof STRESS_STATES)[number]["id"]>("stressed");
+  const [split, setSplit] = useState(50);
+  const state = STRESS_STATES.find((s) => s.id === active)!;
+  const top = [...MOCK_DTRS].sort((a, b) => b.failure_probability - a.failure_probability)[0];
 
   function onSplitPointer(e: React.PointerEvent<HTMLDivElement>) {
     const rect = e.currentTarget.getBoundingClientRect();
     if (rect.width === 0) return;
     const pct = ((e.clientX - rect.left) / rect.width) * 100;
-    setSplit(Math.max(8, Math.min(92, pct)));
+    setSplit(Math.min(90, Math.max(10, pct)));
   }
-  const pillar = PILLARS.find((p) => p.id === active) ?? PILLARS[0];
-  const top = [...MOCK_DTRS].sort((a, b) => b.failure_probability - a.failure_probability)[0];
 
   return (
-    <div>
+    <main className="min-h-screen bg-[#101713] text-[#F5F2E9] overflow-x-hidden">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-slate-950 text-white">
-        <div className="absolute inset-0">
-          <HeroFlowCanvas stress={0.45} />
-        </div>
-        <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-transparent to-slate-950/70" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-20 sm:px-6 lg:pb-32 lg:pt-28">
-          <p className="text-[12px] font-bold uppercase tracking-[0.18em] text-teal-300">
-            Odisha Energy Innovation Challenge 2027 · Problem 4
-          </p>
-          <h1 className="mt-4 max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
-            Predict. Prioritise. Prevent.
-          </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-200">
-            VidyutVigil scores every distribution transformer for 30-day failure risk under{" "}
-            <strong className="text-white">partial metering</strong>, explains why in plain
-            engineering language, and dispatches limited crews and spare DTRs where they prevent
-            the most costly burnout — for TPCODL, TPWODL, TPNODL and TPSODL.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/dashboard"
-              className="rounded-lg bg-cyan-400/100 px-6 py-3 text-sm font-bold text-[#070B14] transition-colors hover:bg-teal-400"
-            >
+      <section className="relative h-screen w-full overflow-hidden">
+        <HeroSceneDynamic />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#101713]/30 to-[#101713] pointer-events-none" />
+        <div className="relative z-10 flex h-full flex-col items-center justify-center text-center px-6">
+          <motion.h1
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="font-display text-5xl md:text-7xl font-bold tracking-tight"
+          >
+            <span className="gradient-text">Predict.</span>{" "}
+            <span className="gradient-text">Prioritise.</span>{" "}
+            <span className="gradient-text">Prevent.</span>
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.7 }}
+            className="mt-6 max-w-2xl text-lg text-[#A6B1AA]"
+          >
+            30-day distribution-transformer failure-risk scoring, SHAP explainability and constrained crew dispatch for Odisha DISCOMs. Sample-data prototype.
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.7 }}
+            className="mt-8 flex flex-wrap gap-3 justify-center"
+          >
+            <Link href="/dashboard" className="rounded-full bg-emerald-500 px-6 py-3 font-semibold text-[#101713] shadow-glow hover:bg-emerald-400 transition">
               Launch O&M Dashboard
             </Link>
-            <Link
-              href="/dashboard/simulator"
-              className="rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              Explore What-If Simulator
+            <Link href="/dashboard/simulator" className="rounded-full border border-champagne/40 px-6 py-3 font-semibold text-champagne hover:bg-champagne/10 transition">
+              What-If Simulator
             </Link>
-            <Link
-              href="/dashboard/twin"
-              className="rounded-lg border border-white/20 px-6 py-3 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/10"
-            >
-              Open Digital Twin Studio
+            <Link href="/dashboard/twin" className="rounded-full border border-copper/40 px-6 py-3 font-semibold text-copper hover:bg-copper/10 transition">
+              Digital Twin Studio
             </Link>
-          </div>
-          <p className="mt-4 text-[12px] text-slate-500">
-            Prototype on clearly-labelled sample data · drop in a real DISCOM CSV via the schema adapter to go live.
-          </p>
+          </motion.div>
         </div>
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-[#A6B1AA] text-sm animate-bounce">Scroll ↓</div>
       </section>
 
-      {/* Three pillars */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-label="How VidyutVigil works">
-        <h2 className="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
-          How flow &amp; risk work
-        </h2>
-        <p className="mt-2 max-w-2xl text-slate-400">
-          Three differentiators built for Odisha&apos;s real operating conditions — sparse
-          telemetry, technician knowledge trapped in free text, and hard crew/spare constraints.
-        </p>
+      <ScrollStory />
 
-        <div className="mt-8 grid gap-6 lg:grid-cols-[280px_1fr]">
-          <div className="flex flex-col gap-2" role="tablist" aria-label="Pillar previews">
-            {PILLARS.map((p) => (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={active === p.id}
-                onClick={() => setActive(p.id)}
-                className={`rounded-lg border px-4 py-3 text-left text-sm font-semibold transition-colors ${
-                  active === p.id
-                    ? "border-cyan-300 bg-cyan-400 text-[#070B14]"
-                    : "border-white/10 bg-[#0D1424] text-slate-300 hover:border-white/25"
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-          <div className="rounded-xl border border-white/10 bg-[#0D1424] p-6 shadow-sm" role="tabpanel">
-            <h3 className="text-xl font-bold text-[#F8FAFC]">{pillar.title}</h3>
-            <p className="mt-3 leading-relaxed text-slate-400">{pillar.body}</p>
-            <p className="tnum mt-4 inline-block rounded-md bg-cyan-400/10 px-3 py-1.5 text-[13px] font-semibold text-cyan-300">
-              {pillar.stat}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Before vs After split comparison */}
-      <section className="mx-auto max-w-7xl px-4 pb-4 sm:px-6" aria-label="Before and after VidyutVigil">
-        <h2 className="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">
-          Reactive O&amp;M vs. predictive dispatch
-        </h2>
-        <p className="mt-2 max-w-2xl text-slate-400">
-          The same overloaded DTR, two operating philosophies. Drag the divider to compare —
-          VidyutVigil moves the decision 30 days earlier, and tells the crew exactly why.
-        </p>
+      {/* Reactive vs Predictive slider */}
+      <section className="container py-20">
+        <h2 className="font-display text-3xl font-bold mb-6">Reactive vs Predictive</h2>
         <div
-          className="relative mt-6 grid touch-none select-none"
-          role="slider"
-          aria-label="Before versus after comparison divider"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(split)}
-          aria-valuetext={`${Math.round(split)}% reactive O&M, ${100 - Math.round(split)}% VidyutVigil predictive dispatch`}
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft") setSplit((s) => Math.max(8, s - 4));
-            if (e.key === "ArrowRight") setSplit((s) => Math.min(92, s + 4));
-          }}
-          onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); onSplitPointer(e); }}
-          onPointerMove={(e) => { if (e.buttons === 1) onSplitPointer(e); }}
+          onPointerDown={onSplitPointer}
+          onPointerMove={(e) => { if (e.buttons) onSplitPointer(e); }}
+          className="relative h-64 rounded-2xl overflow-hidden border border-[#2A2A26] cursor-ew-resize select-none"
         >
-          <article className="rounded-2xl border border-red-400/20 bg-red-400/[0.04] p-6 [grid-area:1/1]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-red-400">Before · Reactive run-to-failure</p>
-            <h3 className="mt-2 text-lg font-bold text-slate-100">Burnout first, paperwork later</h3>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
-              <li><strong className="text-slate-200">Unplanned outage</strong> — the DTR fails at peak load, taking the LT feeder down with it.</li>
-              <li><strong className="text-slate-200">Emergency dispatch</strong> — crew, crane and spare mobilised blind, at premium cost.</li>
-              <li><strong className="text-slate-200">Blind inspection</strong> — no idea whether it was overload, oil starvation or a loose jumper until the tank is open.</li>
-            </ul>
-            <p className="tnum mt-4 rounded-lg bg-black/30 px-3 py-2 text-[13px] text-red-300">
-              Cost driver: full burnout + outage hours ≈ ₹5.0 L + ₹0.8 L per event (sample economics)
-            </p>
-          </article>
-          <article
-            className="rounded-2xl border border-cyan-400/25 bg-[#0D1424] p-6 [grid-area:1/1]"
-            style={{ clipPath: `inset(0 0 0 ${split}%)` }}
-            aria-hidden={split < 20}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300">After · VidyutVigil predictive dispatch</p>
-            <h3 className="mt-2 text-lg font-bold text-slate-100">30-day early warning, root cause attached</h3>
-            <ul className="mt-3 space-y-2 text-sm leading-relaxed text-slate-400">
-              <li><strong className="text-slate-200">30-day calibrated risk</strong> per DTR, with a Data Confidence badge so sparse telemetry is never read as health.</li>
-              <li><strong className="text-slate-200">SHAP root cause + technician-note NLP</strong> — oil seepage, phase unbalance, loose bushing, named before the crew rolls.</li>
-              <li><strong className="text-slate-200">Optimal crew &amp; spare routing</strong> — Expected Net Value knapsack under weekly crew-day and spare-DTR limits, human-approved.</li>
-            </ul>
-            <p className="tnum mt-4 rounded-lg bg-black/30 px-3 py-2 text-[13px] text-cyan-200">
-              Prevented fraction × (failure + outage) cost − action cost = expected net value per work order
-            </p>
-          </article>
-          {/* Draggable divider */}
-          <div className="pointer-events-none absolute inset-y-0 z-20" style={{ left: `${split}%` }} aria-hidden>
-            <span className="absolute inset-y-0 -left-px w-[2px] bg-cyan-300 shadow-[0_0_12px_rgba(6,182,212,0.8)]" />
-            <span className="absolute top-1/2 flex h-10 w-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-cyan-200 bg-cyan-400 text-[13px] font-black text-[#070B14] shadow-lg">
-              ⇔
-            </span>
-            <span className="absolute left-2 top-3 rounded-full bg-red-400/90 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#070B14]">Before</span>
-            <span className="absolute right-2 top-3 rounded-full bg-cyan-400 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#070B14]">After</span>
+          <div className="absolute inset-0 bg-gradient-to-r from-[#DC2626]/20 to-[#D97706]/20" />
+          <div className="absolute inset-y-0 left-0 bg-gradient-to-r from-[#16A34A]/30 to-[#20A879]/30" style={{ width: `${split}%` }} />
+          <div className="absolute inset-y-0" style={{ left: `${split}%` }}>
+            <div className="h-full w-1 bg-champagne shadow-glow" />
           </div>
+          <div className="absolute top-4 left-4 text-sm font-semibold text-[#16A34A]">Predictive (left)</div>
+          <div className="absolute top-4 right-4 text-sm font-semibold text-[#DC2626]">Reactive (right)</div>
         </div>
-        <p className="tnum mt-2 text-[12px] text-slate-500">
-          Drag (or use ← → keys when focused) — {Math.round(split)}% reactive O&amp;M · {100 - Math.round(split)}% VidyutVigil predictive dispatch. Sample economics.
-        </p>
+        <p className="mt-4 text-sm text-[#A6B1AA]">Drag the divider to compare. Split: {split.toFixed(0)}%</p>
       </section>
 
-      {/* Live interactive mini-preview */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6" aria-label="Live feeder stress preview">
-        <h2 className="text-2xl font-bold tracking-tight text-[#F8FAFC] sm:text-3xl">Try the stress states</h2>
-        <p className="mt-2 max-w-2xl text-slate-400">
-          Toggle a feeder condition — the waveform, Health Index and dispatch priority recompute
-          through the same IEC 60076-7 hot-spot physics the Digital Twin uses. Sample data.
-        </p>
-        <div className="mt-5">
-          <FeederPreview />
+      {/* Stress-state toggle */}
+      <section className="container py-20">
+        <h2 className="font-display text-3xl font-bold mb-6">Feeder stress states</h2>
+        <div className="flex gap-2 mb-6">
+          {STRESS_STATES.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setActive(s.id)}
+              className={`rounded-full px-4 py-2 text-sm font-semibold transition ${active === s.id ? "bg-emerald-500 text-[#101713]" : "border border-[#2A2A26] text-[#A6B1AA] hover:text-[#F5F2E9]"}`}
+              style={active === s.id ? { boxShadow: `0 0 20px ${s.color}55` } : {}}
+            >
+              {s.label}
+            </button>
+          ))}
+        </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          <div className="card p-6">
+            <div className="text-sm text-[#A6B1AA]">Risk %</div>
+            <div className="font-display text-4xl font-bold mt-2" style={{ color: state.color }}>{(state.risk * 100).toFixed(0)}%</div>
+          </div>
+          <div className="card p-6">
+            <div className="text-sm text-[#A6B1AA]">Health Index</div>
+            <div className="font-display text-4xl font-bold mt-2 text-champagne">{state.health}</div>
+          </div>
+          <div className="card p-6">
+            <div className="text-sm text-[#A6B1AA]">Priority</div>
+            <div className="font-display text-2xl font-bold mt-2 text-copper">{state.priority}</div>
+          </div>
         </div>
       </section>
 
-      {/* Live sample preview */}
-      <section className="border-y border-white/10 bg-[#0D1424]" aria-label="Sample data preview">
-        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-          <div className="flex flex-wrap items-baseline gap-3">
-            <h2 className="text-2xl font-bold tracking-tight text-[#F8FAFC]">Highest-risk sample DTR</h2>
-            <span className="rounded-full bg-amber-400/10 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-amber-300">
-              Sample / illustrative
-            </span>
-          </div>
-          {top && (
-            <div className="mt-6 grid gap-4 md:grid-cols-4">
-              <div className="rounded-xl bg-white/[0.03] p-5">
-                <p className="text-[11px] font-semibold uppercase text-slate-400">Asset</p>
-                <p className="mt-1 font-mono text-lg font-bold">{top.dtr_id}</p>
-                <p className="text-sm text-slate-400">{top.division} · {top.feeder}</p>
+      {/* Highest-risk DTR */}
+      {top && (
+        <section className="container py-20">
+          <h2 className="font-display text-3xl font-bold mb-6">Highest-risk DTR</h2>
+          <div className="card p-6 md:p-8 tilt">
+            <div className="flex items-center gap-6">
+              <div className="relative h-28 w-28">
+                <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
+                  <circle cx="50" cy="50" r="42" stroke="#2A2A26" strokeWidth="8" fill="none" />
+                  <circle cx="50" cy="50" r="42" stroke="#DC2626" strokeWidth="8" fill="none"
+                    strokeDasharray={`${top.failure_probability * 264} 264`} strokeLinecap="round" />
+                </svg>
+                <div className="absolute inset-0 flex items-center justify-center font-display text-xl font-bold text-[#DC2626]">
+                  {(top.failure_probability * 100).toFixed(0)}%
+                </div>
               </div>
-              <div className="rounded-xl bg-white/[0.03] p-5">
-                <p className="text-[11px] font-semibold uppercase text-slate-400">30-day failure probability</p>
-                <p className="tnum mt-1 text-lg font-bold text-red-400">{formatProbability(top.failure_probability)}</p>
-                <p className="text-sm text-slate-400">Health Index {top.health_score}/100</p>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] p-5">
-                <p className="text-[11px] font-semibold uppercase text-slate-400">Top SHAP driver</p>
-                <p className="mt-1 text-sm font-semibold text-[#F8FAFC]">{top.shap_drivers[0]?.feature}</p>
-                <p className="text-sm text-slate-400">NLP tags: {top.nlp_tags.join(", ")}</p>
-              </div>
-              <div className="rounded-xl bg-white/[0.03] p-5">
-                <p className="text-[11px] font-semibold uppercase text-slate-400">Recommended action · EV</p>
-                <p className="mt-1 text-sm font-semibold text-[#F8FAFC]">{top.recommendation}</p>
-                <p className="tnum text-sm text-slate-400">{formatINR(top.expected_net_value ?? 0)} expected net value</p>
+              <div>
+                <div className="font-display text-2xl font-bold">{top.dtr_id}</div>
+                <div className="text-sm text-[#A6B1AA] mt-1">{top.division} · {top.feeder} · {top.capacity_kva} kVA</div>
+                <div className="mt-3 text-sm">{top.recommendation ?? top.recommended_actions[0]}</div>
               </div>
             </div>
-          )}
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href="/dashboard" className="rounded-lg bg-cyan-400 px-5 py-2.5 text-sm font-semibold text-[#070B14] hover:bg-cyan-300">
-              See the full dashboard
-            </Link>
-            <Link href="/dashboard/dispatch" className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/[0.03]">
-              Try the dispatch optimiser
-            </Link>
-            {top && (
-              <Link href={`/dashboard/assets/${top.dtr_id}`} className="rounded-lg border border-white/15 px-5 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/[0.03]">
-                Inspect {top.dtr_id} (SHAP + notes)
-              </Link>
-            )}
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Differentiators detail */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
-        <div className="grid gap-4 md:grid-cols-3">
-          {[
-            {
-              title: "Sparse-telemetry & observability awareness",
-              body: "Metered and unmetered DTRs are never scored the same way. A Data Confidence badge (High / Moderate / Sparse) with explicit missingness flags stops 'missing data' being mistaken for 'healthy asset'.",
-            },
-            {
-              title: "Maintenance-note NLP + thermal priors",
-              body: "Domain patterns plus leak-free TF-IDF extract oil seepage, overheating, phase unbalance, loose jumper/bushing, LT fuse blow and frequent tripping from technician remarks — fused with IEC 60076-7 / IEEE C57.91 hot-spot aging physics.",
-            },
-            {
-              title: "Constrained risk-to-action dispatch",
-              body: "Risk is converted into playbooks and ranked by Expected Net Value, then scheduled under weekly crew-day and spare-DTR limits — with a human approval toggle before any work order leaves the building.",
-            },
-          ].map((c) => (
-            <article key={c.title} className="rounded-xl border border-white/10 bg-[#0D1424] p-6 shadow-sm">
-              <h3 className="font-bold text-[#F8FAFC]">{c.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-400">{c.body}</p>
-            </article>
+      {/* Feature cards */}
+      <section className="container py-20">
+        <h2 className="font-display text-3xl font-bold mb-6">Capabilities</h2>
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08 }}
+              className="card p-6 hover:-translate-y-1 transition"
+            >
+              <div className="font-display text-lg font-semibold text-champagne">{f.title}</div>
+              <p className="mt-2 text-sm text-[#A6B1AA]">{f.body}</p>
+            </motion.div>
           ))}
         </div>
       </section>
-    </div>
+
+      {/* Footer */}
+      <footer className="border-t border-[#2A2A26] py-10">
+        <div className="container text-sm text-[#A6B1AA]">
+          <div className="gradient-text font-display text-xl font-bold">VidyutVigil</div>
+          <p className="mt-2">Sample-data prototype for the Odisha Energy Innovation Challenge 2027. Not for production use.</p>
+          <p className="mt-1">Responsible AI: human-in-the-loop approvals, TreeSHAP explainability, confidence labels.</p>
+        </div>
+      </footer>
+    </main>
   );
 }

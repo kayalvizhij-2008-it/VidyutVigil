@@ -127,7 +127,7 @@ export default function SimulatorPage() {
                 <span>0 stable</span><span>0.10</span><span>0.25 retrain review</span><span>0.40+</span>
               </div>
             </div>
-            <p className="tnum mt-1 text-[11px] font-semibold text-cyan-300">
+            <p className="tnum mt-1 text-[11px] font-semibold text-champagne">
               {metrics.feature_psis && Object.keys(metrics.feature_psis).length > 0
                 ? "Yes — real per-feature PSI from the backend training journal."
                 : "Illustrative breakdown scaled to the aggregate PSI (train on live data for real per-feature values)."}

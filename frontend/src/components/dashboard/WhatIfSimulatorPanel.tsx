@@ -85,7 +85,7 @@ export default function WhatIfSimulatorPanel() {
       <input
         id={id} type="range" min={min} max={max} step={step} value={value} aria-valuetext={display}
         onChange={(e) => set(Number(e.target.value))}
-        className="mt-1 block w-full accent-cyan-400"
+        className="mt-1 block w-full accent-emerald-400"
       />
       <span className="tnum text-sm font-bold text-[#F8FAFC]">{display}</span>
     </div>
@@ -134,8 +134,8 @@ export default function WhatIfSimulatorPanel() {
         </ResponsiveContainer>
       </div>
       {/* Automated break-even callout */}
-      <div className="tnum mt-4 rounded-xl border border-cyan-400/25 bg-cyan-400/[0.06] px-4 py-3.5 text-sm leading-relaxed text-cyan-100" role="status">
-        <strong className="text-cyan-300">Break-even:</strong>{" "}
+      <div className="tnum mt-4 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] px-4 py-3.5 text-sm leading-relaxed text-emerald-100" role="status">
+        <strong className="text-champagne">Break-even:</strong>{" "}
         preventing just{" "}
         <strong>{Math.max(1, Math.ceil((pilotCostLakh * 1e5) / Math.max(1, (failureCostLakh + outageCostLakh) * 1e5)))} burnout(s) per year</strong>{" "}
         covers 100% of the {formatINR(pilotCostLakh * 1e5)} pilot cost — each additional prevented burnout
