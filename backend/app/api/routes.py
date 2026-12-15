@@ -535,10 +535,6 @@ async def _dispatch_with_routes(req, db):
     res.estimated_shift_hours = round(total_hours, 2)
     return res
 
-@router.post("/optimize/dispatch/route", response_model=DispatchResponse)
-async def optimize_dispatch_route(req: DispatchRequest, db: Session = Depends(get_db)):
-    return await _dispatch_with_routes(req, db)
-
 @router.get("/dtrs/{dtr_id}/twins", response_model=List[TwinMatch])
 async def operational_twins(dtr_id: str, db: Session = Depends(get_db)):
     target = db.query(DTRMaster).filter(DTRMaster.dtr_id == dtr_id).first()
