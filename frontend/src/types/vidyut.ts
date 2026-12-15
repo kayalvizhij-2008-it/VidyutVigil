@@ -41,6 +41,9 @@ export interface DTRResponse extends DTRRecord {
   expected_net_value: number | null;
   explanation: string | null;
   missing_fields: string[];
+  decayed_confidence?: number | null;
+  days_since_last_reading?: number | null;
+  reinspect_by_date?: string | null;
 }
 
 export interface ScoreBatchRequest {
@@ -71,6 +74,9 @@ export interface DispatchResponse {
   deferred: string[];
   total_crew_days_used: number;
   total_actions: number;
+  crew_routes?: Array<{ crew: string; stops: Array<{ dtr_id: string; order: number; travel_minutes: number; cumulative_km: number }>; total_route_km: number; estimated_shift_hours: number }>;
+  total_route_km?: number;
+  estimated_shift_hours?: number;
 }
 
 export interface WhatIfRequest {
@@ -119,6 +125,58 @@ export interface AuditLogEntry {
   action: string;
   entity: string;
   detail: string;
+}
+
+export interface TwinMatch {
+  dtr_id: string;
+  similarity: number;
+  recommended_action: string;
+  outcome: string;
+}
+
+export interface AlertFatigueResponse {
+  raw_alert_count: number;
+  deduplicated_count: number;
+  suppressed_count: number;
+  groups: Array<{ feeder: string; count: number; window_hours: number; dtr_ids: string[] }>;
+}
+
+export interface SLADivision {
+  division: string;
+  mttr_hours: number;
+  mtti_hours: number;
+  compliance_pct: number;
+  breaches: number;
+}
+
+export interface GovernanceCards {
+  model_card: Record<string, unknown>;
+  data_card: Record<string, unknown>;
+}
+
+export interface CostLedgerEntry {
+  id: number;
+  dtr_id: string;
+  predicted_avoided_cost: number;
+  actual_repair_cost: number;
+  closed_at: string | null;
+  note: string;
+}
+
+export interface CheckinResponse {
+  dtr_id: string;
+  status: string;
+  ts: string | null;
+  note: string;
+}
+
+export interface ShadowComparison {
+  champion: string;
+  shadow: string;
+  disagreement_count: number;
+  topk_rank_flips: number;
+  mean_delta: number;
+  rows: Array<{ dtr_id: string; champion: number; shadow: number; delta: number }>;
 }
 
 export interface ModelMetrics {

@@ -86,6 +86,39 @@ export const api = {
   async retrainModel(): Promise<{ status: string; message: string }> {
     return request<{ status: string; message: string }>("/api/v1/model/retrain", { method: "POST" });
   },
+  async operationalTwins(id: string, signal?: AbortSignal): Promise<import("@/types/vidyut").TwinMatch[]> {
+    return request<import("@/types/vidyut").TwinMatch[]>(`/api/v1/dtrs/${id}/twins`, { signal });
+  },
+  async outagesCorrelation(signal?: AbortSignal): Promise<{ events: Array<{ feeder: string; division: string; status: string; started_at: string | null; high_risk_dtrs: string[]; total_dtrs: number }> }> {
+    return request(`/api/v1/outages/correlation`, { signal });
+  },
+  async simulateOutage(feeder: string, division = ""): Promise<unknown> {
+    return request(`/api/v1/outages/simulate-event`, { method: "POST", body: JSON.stringify({ feeder, division }) });
+  },
+  async alerts(window_hours = 24, signal?: AbortSignal): Promise<import("@/types/vidyut").AlertFatigueResponse> {
+    return request(`/api/v1/alerts?window_hours=${window_hours}`, { signal });
+  },
+  async slaDivisions(signal?: AbortSignal): Promise<import("@/types/vidyut").SLADivision[]> {
+    return request(`/api/v1/sla/divisions`, { signal });
+  },
+  async governanceCards(signal?: AbortSignal): Promise<import("@/types/vidyut").GovernanceCards> {
+    return request(`/api/v1/governance/cards`, { signal });
+  },
+  async ledger(signal?: AbortSignal): Promise<import("@/types/vidyut").CostLedgerEntry[]> {
+    return request(`/api/v1/ledger`, { signal });
+  },
+  async closeWorkOrder(dtr_id: string, actual_repair_cost: number, note = ""): Promise<import("@/types/vidyut").CostLedgerEntry> {
+    return request(`/api/v1/ledger/close-work-order`, { method: "POST", body: JSON.stringify({ dtr_id, actual_repair_cost, note }) });
+  },
+  async checkin(dtr_id: string, status: string, note = "", photo_url = ""): Promise<import("@/types/vidyut").CheckinResponse> {
+    return request(`/api/v1/work-orders/${dtr_id}/checkin`, { method: "POST", body: JSON.stringify({ dtr_id, status, note, photo_url }) });
+  },
+  async generateSynthetic(n_dtrs = 50, failure_rate = 0.15, sparsity_pct = 0.2, seed = 42): Promise<{ count: number; seed: number; banner: string; sample: unknown[] }> {
+    return request(`/api/v1/data/generate-synthetic`, { method: "POST", body: JSON.stringify({ n_dtrs, failure_rate, sparsity_pct, seed }) });
+  },
+  async shadowComparison(signal?: AbortSignal): Promise<import("@/types/vidyut").ShadowComparison> {
+    return request(`/api/v1/model/shadow-comparison`, { signal });
+  },
   async exportWorkOrdersUrl(): Promise<string> {
     return `${API_URL}/api/v1/export/work-orders.csv`;
   },

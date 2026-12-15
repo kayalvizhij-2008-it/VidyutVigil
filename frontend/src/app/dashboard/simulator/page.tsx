@@ -7,6 +7,10 @@ import {
 import CalibrationChart from "@/components/dashboard/CalibrationChart";
 import WhatIfSimulatorPanel from "@/components/dashboard/WhatIfSimulatorPanel";
 import FairnessAudit from "@/components/dashboard/FairnessAudit";
+import AlertFatigue from "@/components/dashboard/AlertFatigue";
+import ShadowComparisonPanel from "@/components/dashboard/ShadowComparison";
+import CostLedgerPanel from "@/components/dashboard/CostLedger";
+import SyntheticGenerator from "@/components/dashboard/SyntheticGenerator";
 import { api } from "@/lib/api";
 import { MOCK_METRICS } from "@/lib/mock";
 import type { ModelMetrics } from "@/types/vidyut";
@@ -176,6 +180,26 @@ export default function SimulatorPage() {
         <h2 className="font-bold text-[#F8FAFC]">Fairness &amp; observability audit</h2>
         <p className="text-[12px] text-slate-400">Coverage and risk distribution by DISCOM, exposing sparse-telemetry assets so missing data is never read as health.</p>
         <FairnessAudit />
+      </section>
+
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Alert fatigue guard">
+        <h2 className="font-bold text-[#F8FAFC]">Deduplicated alert feed</h2>
+        <AlertFatigue />
+      </section>
+
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Shadow comparison">
+        <h2 className="font-bold text-[#F8FAFC]">Shadow-mode disagreement matrix</h2>
+        <ShadowComparisonPanel />
+      </section>
+
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Cost ledger">
+        <h2 className="font-bold text-[#F8FAFC]">Realised vs. projected cost ledger</h2>
+        <CostLedgerPanel />
+      </section>
+
+      <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Synthetic data">
+        <h2 className="font-bold text-[#F8FAFC]">Generate fresh Odisha demo dataset</h2>
+        <SyntheticGenerator />
       </section>
 
       <div className="mt-4">

@@ -94,11 +94,13 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
   );
   const [live, setLive] = useState(false);
   const [history, setHistory] = useState<DTRHistoryEntry[]>([]);
+  const [twins, setTwins] = useState<Array<{ dtr_id: string; similarity: number; recommended_action: string; outcome: string }>>([]);
 
   useEffect(() => {
     const ac = new AbortController();
     api.getDTR(dtrId, ac.signal).then((row) => { setDtr(row); setLive(true); }).catch(() => {});
     api.dtrHistory(dtrId, ac.signal).then(setHistory).catch(() => setHistory([]));
+    api.operationalTwins(dtrId, ac.signal).then(setTwins).catch(() => setTwins([]));
     return () => ac.abort();
   }, [dtrId]);
 
@@ -214,6 +216,34 @@ export default function AssetTwinPage({ params }: { params: Promise<{ dtrId: str
           </div>
         </section>
       </div>
+
+      {dtr?.decayed_confidence != null && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2.5 py-1 text-[11px] font-bold text-amber-300">
+            Decayed confidence: {(dtr.decayed_confidence * 100).toFixed(0)}% (days since reading: {dtr.days_since_last_reading})
+          </span>
+          {dtr.reinspect_by_date && (
+            <span className="rounded-full border border-red-400/30 bg-red-400/10 px-2.5 py-1 text-[11px] font-bold text-red-300">
+              Re-inspect by {dtr.reinspect_by_date}
+            </span>
+          )}
+        </div>
+      )}
+
+      {twins.length > 0 && (
+        <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Operational twins">
+          <h2 className="font-bold text-[#F8FAFC]">Similar DTR family & proven mitigations</h2>
+          <ul className="mt-2 space-y-2 text-sm">
+            {twins.map((t) => (
+              <li key={t.dtr_id} className="flex items-center justify-between rounded border border-white/5 px-3 py-2">
+                <span className="font-mono text-xs text-cyan-300">{t.dtr_id}</span>
+                <span className="text-slate-400">sim {t.similarity} · {t.outcome}</span>
+                <span className="text-[11px] text-emerald-300">{t.recommended_action}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {history.length > 0 && (
         <section className="mt-4 rounded-xl border border-white/10 bg-[#0D1424] p-5 shadow-sm" aria-label="Logged history">

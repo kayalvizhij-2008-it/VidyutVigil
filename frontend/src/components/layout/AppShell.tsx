@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { Activity, ClipboardList, FlaskConical, Home, LayoutDashboard, MonitorDot, Search } from "lucide-react";
+import { Activity, AlertTriangle, BarChart3, ClipboardList, FlaskConical, Home, LayoutDashboard, MonitorDot, Search, Shield, Smartphone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { getLang, setLang, type Lang, LANG_LABELS } from "@/lib/i18n";
 import CommandPalette from "@/components/layout/CommandPalette";
 import { ToastProvider } from "@/components/layout/Toasts";
 
@@ -13,10 +15,16 @@ const NAV = [
   { href: "/dashboard/dispatch", label: "Dispatch Optimiser", icon: ClipboardList },
   { href: "/dashboard/twin", label: "Digital Twin Studio", icon: MonitorDot },
   { href: "/dashboard/simulator", label: "Model & ROI Lab", icon: FlaskConical },
+  { href: "/dashboard/outages", label: "Outage Correlation", icon: AlertTriangle },
+  { href: "/dashboard/sla", label: "Division SLA", icon: BarChart3 },
+  { href: "/governance", label: "Governance", icon: Shield },
+  { href: "/field", label: "Field Check-in", icon: Smartphone },
 ];
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const [lang, setLangState] = useState<Lang>("en");
+  useEffect(() => { setLangState(getLang()); }, []);
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname?.startsWith(href);
 
@@ -61,6 +69,16 @@ export default function AppShell({ children }: { children: ReactNode }) {
                 <kbd className="rounded border border-white/15 bg-white/5 px-1 text-[10px] font-semibold text-slate-300">⌘K</kbd>
               </span>
             </nav>
+            <select
+              aria-label="Language"
+              value={lang}
+              onChange={(e) => { const l = e.target.value as Lang; setLang(l); setLangState(l); }}
+              className="ml-2 rounded border border-white/15 bg-[#0D1424] px-2 py-1 text-[12px] text-slate-200"
+            >
+              {(Object.keys(LANG_LABELS) as Lang[]).map((l) => (
+                <option key={l} value={l}>{LANG_LABELS[l]}</option>
+              ))}
+            </select>
           </div>
         </header>
 

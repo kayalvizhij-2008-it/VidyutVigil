@@ -259,6 +259,17 @@ export default function DispatchOptimizerPanel({ dtrs }: { dtrs: DTRResponse[] }
           Deferred (constraints): <span className="font-mono text-[12px]">{shown.deferred.join(", ")}</span>
         </p>
       )}
+      {shown.crew_routes && shown.crew_routes.length > 0 && (
+        <div className="mt-4 rounded-lg border border-white/5 bg-[#070B14] p-3">
+          <h3 className="text-sm font-semibold text-[#F8FAFC]">Crew routes (travel-time aware)</h3>
+          {shown.crew_routes.map((r) => (
+            <div key={r.crew} className="mt-2 text-[12px] text-slate-300">
+              <span className="font-semibold text-cyan-300">{r.crew}</span> — {r.total_route_km} km, {r.estimated_shift_hours} h shift
+              <span className="ml-2 font-mono text-[11px] text-slate-500">{r.stops.map((s) => s.dtr_id).join(" → ")}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

@@ -60,6 +60,25 @@ class DTRHistory(Base):
     )
 
 
+class CostLedger(Base):
+    __tablename__ = "cost_ledger"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    dtr_id = Column(String, index=True)
+    predicted_avoided_cost = Column(Float, default=0.0)
+    actual_repair_cost = Column(Float, default=0.0)
+    closed_at = Column(DateTime, default=datetime.utcnow)
+    note = Column(Text, default="")
+
+
+class OutageEvent(Base):
+    __tablename__ = "outage_events"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    feeder = Column(String, index=True)
+    division = Column(String, default="")
+    started_at = Column(DateTime, default=datetime.utcnow)
+    status = Column(String, default="active")
+
+
 class WorkOrderApproval(Base):
     __tablename__ = "work_order_approvals"
     id = Column(Integer, primary_key=True, autoincrement=True)

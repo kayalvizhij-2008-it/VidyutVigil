@@ -47,6 +47,9 @@ class DTRResponse(DTRRecord):
     expected_net_value: Optional[float] = None
     explanation: Optional[str] = None
     missing_fields: List[str] = []
+    decayed_confidence: Optional[float] = None
+    days_since_last_reading: Optional[int] = None
+    reinspect_by_date: Optional[str] = None
 
 
 # ── Scoring ──
@@ -74,11 +77,26 @@ class WorkOrder(BaseModel):
     reason: str = ""
 
 
+class RouteStop(BaseModel):
+    dtr_id: str
+    order: int
+    travel_minutes: float = 0.0
+    cumulative_km: float = 0.0
+
+class CrewRoute(BaseModel):
+    crew: str
+    stops: List[RouteStop] = []
+    total_route_km: float = 0.0
+    estimated_shift_hours: float = 0.0
+
 class DispatchResponse(BaseModel):
     assignments: List[WorkOrder]
     deferred: List[str]
     total_crew_days_used: int
     total_actions: int
+    crew_routes: List[CrewRoute] = []
+    total_route_km: float = 0.0
+    estimated_shift_hours: float = 0.0
 
 
 # ── What-if simulator ──
@@ -162,6 +180,86 @@ class TelemetryReadingRequest(BaseModel):
     maintenance_notes: Optional[str] = None
     past_fault_count: Optional[int] = None
 
+
+class CostLedgerEntry(BaseModel):
+    id: int
+    dtr_id: str
+    predicted_avoided_cost: float = 0.0
+    actual_repair_cost: float = 0.0
+    closed_at: Optional[datetime] = None
+    note: str = ""
+
+class CloseWorkOrderRequest(BaseModel):
+    dtr_id: str
+    actual_repair_cost: float
+    note: str = ""
+
+class OutageEvent(BaseModel):
+    id: Optional[int] = None
+    feeder: str
+    division: str = ""
+    started_at: Optional[datetime] = None
+    status: str = "active"
+    affected_dtrs: List[str] = []
+
+class OutageSimulateRequest(BaseModel):
+    feeder: str
+    division: str = ""
+
+class AlertGroup(BaseModel):
+    feeder: str
+    count: int
+    window_hours: int
+    dtr_ids: List[str] = []
+
+class AlertFatigueResponse(BaseModel):
+    raw_alert_count: int
+    deduplicated_count: int
+    suppressed_count: int
+    groups: List[AlertGroup] = []
+
+class TwinMatch(BaseModel):
+    dtr_id: str
+    similarity: float
+    recommended_action: str = ""
+    outcome: str = ""
+
+class SLADivision(BaseModel):
+    division: str
+    mttr_hours: float = 0.0
+    mtti_hours: float = 0.0
+    compliance_pct: float = 0.0
+    breaches: int = 0
+
+class GovernanceCards(BaseModel):
+    model_card: Dict[str, Any] = {}
+    data_card: Dict[str, Any] = {}
+
+class ShadowComparison(BaseModel):
+    champion: str = "LightGBM"
+    shadow: str = "XGBoost"
+    disagreement_count: int = 0
+    topk_rank_flips: int = 0
+    mean_delta: float = 0.0
+    rows: List[Dict[str, Any]] = []
+
+class SyntheticRequest(BaseModel):
+    n_dtrs: int = 50
+    failure_rate: float = 0.15
+    sparsity_pct: float = 0.2
+    seed: int = 42
+
+class CheckinRequest(BaseModel):
+    dtr_id: str
+    status: str
+    note: str = ""
+    photo_url: str = ""
+
+class CheckinResponse(BaseModel):
+    dtr_id: str
+    status: str
+    ts: Optional[datetime] = None
+    note: str = ""
 
 class HealthResponse(BaseModel):
     status: str = "ok"

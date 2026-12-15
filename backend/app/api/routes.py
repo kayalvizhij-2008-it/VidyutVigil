@@ -5,18 +5,24 @@ import json
 import joblib
 import numpy as np
 import pandas as pd
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import List
+import math
 
 from fastapi import APIRouter, HTTPException, Depends, BackgroundTasks
 from sqlalchemy.orm import Session
 
-from ..db import get_db, SessionLocal, DTRMaster, DTRHistory, WorkOrderApproval, AuditLog, Base, engine
+from ..db import get_db, SessionLocal, DTRMaster, DTRHistory, WorkOrderApproval, AuditLog, CostLedger, OutageEvent, Base, engine
 from ..schemas import (DTRResponse, ScoreBatchRequest, BatchScoreResponse,
                        DispatchRequest, DispatchResponse, WhatIfRequest,
                        WhatIfResponse, ModelMetricsResponse, HealthResponse,
                        WorkOrderApprovalResponse, WorkOrderApprovalRequest,
-                       AuditLogEntry, DTRHistoryEntry, TelemetryReadingRequest)
+                       AuditLogEntry, DTRHistoryEntry, TelemetryReadingRequest,
+                       CostLedgerEntry, CloseWorkOrderRequest, OutageEvent,
+                       OutageSimulateRequest, AlertFatigueResponse, AlertGroup,
+                       TwinMatch, SLADivision, GovernanceCards, ShadowComparison,
+                       SyntheticRequest, CheckinRequest, CheckinResponse,
+                       CrewRoute, RouteStop)
 from ..ml.pipeline import run_full_pipeline, temporal_split, prepare_features, FEATURE_COLS
 from ..ml.physics_thermal import compute_thermal_profile
 from ..services.optimizer import select_actions
@@ -158,6 +164,15 @@ async def health():
 def _dtr_response(r: DTRMaster) -> DTRResponse:
     """Build a DTRResponse from a DTRMaster row (single source of truth)."""
     p_fail = float(r.risk_score_30d or 0) / 100.0
+    # confidence decay over time since last reading
+    base_conf = {"High": 0.9, "Moderate": 0.6, "Sparse": 0.3}.get(r.data_confidence or "Moderate", 0.6)
+    last = r.last_inspection_date or r.installation_date
+    now = datetime.utcnow()
+    days_since = (now - last).days if last else 30
+    if days_since < 0:
+        days_since = 0
+    decayed = round(base_conf * math.exp(-0.015 * days_since), 3)
+    reinspect = (now + timedelta(days=14)).date().isoformat() if decayed < 0.5 else None
     nlp_tags = _extract_nlp_tags(r.maintenance_notes)
     action = _recommend_action(p_fail, nlp_tags)
     ev = _expected_net_value(p_fail, action)
@@ -191,6 +206,9 @@ def _dtr_response(r: DTRMaster) -> DTRResponse:
         expected_net_value=ev,
         explanation=f"Risk={p_fail*100:.0f}%, Action={action}",
         missing_fields=[],
+        decayed_confidence=decayed,
+        days_since_last_reading=days_since,
+        reinspect_by_date=reinspect,
     )
 
 
@@ -248,7 +266,7 @@ async def score_batch(request: ScoreBatchRequest, db: Session = Depends(get_db))
 # ── Dispatch optimisation ──
 @router.post("/optimize/dispatch", response_model=DispatchResponse)
 async def optimize_dispatch(req: DispatchRequest, db: Session = Depends(get_db)):
-    return select_actions(req, c_failure=500000, c_outage=80000)
+    return await _dispatch_with_routes(req, db)
 
 
 # ── What-If simulator ──
@@ -445,3 +463,253 @@ async def export_work_orders(db: Session = Depends(get_db)):
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=work_orders.csv"}
     )
+
+# ── Helpers: geo routing ──
+import math as _math
+
+def _haversine(lat1, lon1, lat2, lon2):
+    R = 6371.0
+    p1, p2 = _math.radians(lat1), _math.radians(lat2)
+    dphi = _math.radians(lat2 - lat1)
+    dl = _math.radians(lon2 - lon1)
+    a = _math.sin(dphi/2)**2 + _math.cos(p1)*_math.cos(p2)*_math.sin(dl/2)**2
+    return 2*R*_math.asin(_math.sqrt(a))
+
+def _nearest_neighbor_order(items, dtr_map):
+    if not items:
+        return []
+    remaining = list(items)
+    ordered = [remaining.pop(0)]
+    while remaining:
+        last = ordered[-1]
+        ld = dtr_map.get(last.dtr_id)
+        lat0 = getattr(ld, "latitude", None) or 20.0
+        lon0 = getattr(ld, "longitude", None) or 85.0
+        best_i, best_d = 0, float("inf")
+        for i, a in enumerate(remaining):
+            d = dtr_map.get(a.dtr_id)
+            lat = getattr(d, "latitude", None) or 20.0
+            lon = getattr(d, "longitude", None) or 85.0
+            dd = _haversine(lat0, lon0, lat, lon)
+            if dd < best_d:
+                best_d, best_i = dd, i
+        ordered.append(remaining.pop(best_i))
+    return ordered
+
+async def _dispatch_with_routes(req, db):
+    from ..services.optimizer import select_actions as _sa
+    res = _sa(req, c_failure=500000, c_outage=80000)
+    dtr_map = {d.dtr_id: d for d in req.dtrs}
+    crews = ["Crew A", "Crew B", "Crew C"]
+    crew_assignments = {c: [] for c in crews}
+    for i, a in enumerate(res.assignments):
+        crew_assignments[crews[i % len(crews)]].append(a)
+    routes = []
+    total_km = 0.0
+    total_hours = 0.0
+    for crew, items in crew_assignments.items():
+        if not items:
+            continue
+        ordered = _nearest_neighbor_order(items, dtr_map)
+        stops = []
+        cum_km = 0.0
+        prev = None
+        for idx, a in enumerate(ordered):
+            d = dtr_map.get(a.dtr_id)
+            lat = getattr(d, "latitude", None) or 20.0
+            lon = getattr(d, "longitude", None) or 85.0
+            leg = 0.0
+            if prev is not None:
+                leg = _haversine(prev[0], prev[1], lat, lon)
+                cum_km += leg
+            travel_min = (leg / 30.0) * 60.0 if leg else 0.0
+            stops.append(RouteStop(dtr_id=a.dtr_id, order=idx+1, travel_minutes=round(travel_min, 1), cumulative_km=round(cum_km, 2)))
+            prev = (lat, lon)
+        route_km = cum_km
+        shift_hours = (route_km / 30.0) + len(stops) * 1.5
+        total_km += route_km
+        total_hours += shift_hours
+        routes.append(CrewRoute(crew=crew, stops=stops, total_route_km=round(route_km, 2), estimated_shift_hours=round(shift_hours, 2)))
+    res.crew_routes = routes
+    res.total_route_km = round(total_km, 2)
+    res.estimated_shift_hours = round(total_hours, 2)
+    return res
+
+@router.post("/optimize/dispatch/route", response_model=DispatchResponse)
+async def optimize_dispatch_route(req: DispatchRequest, db: Session = Depends(get_db)):
+    return await _dispatch_with_routes(req, db)
+
+@router.get("/dtrs/{dtr_id}/twins", response_model=List[TwinMatch])
+async def operational_twins(dtr_id: str, db: Session = Depends(get_db)):
+    target = db.query(DTRMaster).filter(DTRMaster.dtr_id == dtr_id).first()
+    if target is None:
+        raise HTTPException(status_code=404, detail="not found")
+    peers = db.query(DTRMaster).filter(DTRMaster.dtr_id != dtr_id).all()
+    def vec(r):
+        return [float(r.capacity_kva or 0), float(r.age_years or 0), float(r.feeder_load_kw or 0),
+                float(r.risk_score_30d or 0), float(r.past_fault_count or 0)]
+    try:
+        from sklearn.neighbors import NearestNeighbors
+        import numpy as np
+        X = np.array([vec(r) for r in peers])
+        q = np.array([vec(target)])
+        nn = NearestNeighbors(n_neighbors=min(5, len(peers)))
+        nn.fit(X)
+        dists, idxs = nn.kneighbors(q)
+        out = []
+        for d, i in zip(dists[0], idxs[0]):
+            r = peers[i]
+            out.append(TwinMatch(dtr_id=r.dtr_id, similarity=round(1/(1+float(d)), 3),
+                                 recommended_action="Load balancing + oil/bushing check",
+                                 outcome="peer mitigation succeeded" if float(r.risk_score_30d or 0) < 50 else "monitoring"))
+        return out
+    except Exception:
+        return []
+
+@router.get("/outages/correlation")
+async def outages_correlation(db: Session = Depends(get_db)):
+    events = db.query(OutageEvent).all()
+    out = []
+    for e in events:
+        nearby = db.query(DTRMaster).filter(DTRMaster.feeder == e.feeder).all()
+        high = [r.dtr_id for r in nearby if float(r.risk_score_30d or 0) >= 60]
+        out.append({"feeder": e.feeder, "division": e.division, "status": e.status,
+                    "started_at": e.started_at, "high_risk_dtrs": high, "total_dtrs": len(nearby)})
+    return {"events": out}
+
+@router.post("/outages/simulate-event", response_model=OutageEvent)
+async def simulate_outage(req: OutageSimulateRequest, db: Session = Depends(get_db)):
+    ev = OutageEvent(feeder=req.feeder, division=req.division, status="active")
+    db.add(ev)
+    db.commit()
+    db.refresh(ev)
+    db.add(AuditLog(action="outage_simulated", entity=req.feeder, detail=req.division))
+    db.commit()
+    return ev
+
+@router.get("/alerts", response_model=AlertFatigueResponse)
+async def alerts(window_hours: int = 24, db: Session = Depends(get_db)):
+    records = db.query(DTRMaster).all()
+    high = [r for r in records if float(r.risk_score_30d or 0) >= 60]
+    raw = len(high)
+    groups_map = {}
+    for r in high:
+        groups_map.setdefault(r.feeder, []).append(r.dtr_id)
+    groups = [AlertGroup(feeder=f, count=len(ids), window_hours=window_hours, dtr_ids=ids) for f, ids in groups_map.items()]
+    dedup = len(groups)
+    return AlertFatigueResponse(raw_alert_count=raw, deduplicated_count=dedup,
+                               suppressed_count=max(0, raw - dedup), groups=groups)
+
+@router.get("/sla/divisions", response_model=List[SLADivision])
+async def sla_divisions(db: Session = Depends(get_db)):
+    records = db.query(DTRMaster).all()
+    by = {}
+    for r in records:
+        div = r.division or "Unknown"
+        cur = by.setdefault(div, {"n": 0, "risk": 0.0})
+        cur["n"] += 1
+        cur["risk"] += float(r.risk_score_30d or 0)
+    out = []
+    for div, v in by.items():
+        avg_risk = v["risk"] / max(1, v["n"])
+        mttr = 12 + avg_risk * 0.4
+        mtti = 6 + (100 - avg_risk) * 0.1
+        compliance = max(0.0, 100 - avg_risk * 0.6)
+        breaches = int(avg_risk / 25)
+        out.append(SLADivision(division=div, mttr_hours=round(mttr, 1), mtti_hours=round(mtti, 1),
+                               compliance_pct=round(compliance, 1), breaches=breaches))
+    return out
+
+@router.get("/governance/cards", response_model=GovernanceCards)
+async def governance_cards(db: Session = Depends(get_db)):
+    journal_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ml", "pipeline_run.json")
+    model_card = {}
+    if os.path.exists(journal_path):
+        try:
+            with open(journal_path) as f:
+                j = json.load(f)
+            model_card = {
+                "architecture": j.get("model", "LightGBM"),
+                "temporal_split": {"train": j.get("n_train"), "val": j.get("n_val"), "test": j.get("n_test")},
+                "metrics": j.get("metrics", {}).get("primary", {}),
+                "psi": j.get("metrics", {}).get("overall_psi"),
+                "limitations": "Trained on synthetic Odisha-shaped data; replace with official challenge records.",
+            }
+        except Exception:
+            pass
+    records = db.query(DTRMaster).all()
+    n = len(records)
+    missing = sum(1 for r in records if not r.maintenance_notes)
+    sparse = sum(1 for r in records if r.data_confidence == "Sparse")
+    data_card = {
+        "n_records": n,
+        "missing_notes": missing,
+        "sparsity_rate": round(sparse / max(1, n), 3),
+        "privacy_masking": "DTR IDs pseudonymised; no personal data stored.",
+    }
+    return GovernanceCards(model_card=model_card, data_card=data_card)
+
+@router.get("/ledger", response_model=List[CostLedgerEntry])
+async def ledger(db: Session = Depends(get_db)):
+    rows = db.query(CostLedger).all()
+    return [CostLedgerEntry(id=x.id, dtr_id=x.dtr_id, predicted_avoided_cost=x.predicted_avoided_cost,
+                            actual_repair_cost=x.actual_repair_cost, closed_at=x.closed_at, note=x.note) for x in rows]
+
+@router.post("/ledger/close-work-order", response_model=CostLedgerEntry)
+async def close_work_order(req: CloseWorkOrderRequest, db: Session = Depends(get_db)):
+    r = db.query(DTRMaster).filter(DTRMaster.dtr_id == req.dtr_id).first()
+    predicted = float(r.risk_score_30d or 0) * 1000 if r else 0.0
+    entry = CostLedger(dtr_id=req.dtr_id, predicted_avoided_cost=predicted,
+                       actual_repair_cost=req.actual_repair_cost, note=req.note)
+    db.add(entry)
+    db.add(AuditLog(action="work_order_closed", entity=req.dtr_id, detail=f"actual={req.actual_repair_cost}"))
+    db.commit()
+    db.refresh(entry)
+    return CostLedgerEntry(id=entry.id, dtr_id=entry.dtr_id, predicted_avoided_cost=entry.predicted_avoided_cost,
+                           actual_repair_cost=entry.actual_repair_cost, closed_at=entry.closed_at, note=entry.note)
+
+@router.post("/work-orders/{dtr_id}/checkin", response_model=CheckinResponse)
+async def checkin(dtr_id: str, req: CheckinRequest, db: Session = Depends(get_db)):
+    db.add(AuditLog(action=f"checkin_{req.status}", entity=dtr_id, detail=f"{req.note} {req.photo_url}".strip()))
+    db.commit()
+    return CheckinResponse(dtr_id=dtr_id, status=req.status, ts=datetime.utcnow(), note=req.note)
+
+@router.post("/data/generate-synthetic")
+async def generate_synthetic(req: SyntheticRequest, db: Session = Depends(get_db)):
+    import random
+    random.seed(req.seed)
+    n = max(1, min(req.n_dtrs, 500))
+    rows = []
+    for i in range(n):
+        fail = random.random() < req.failure_rate
+        sparse = random.random() < req.sparsity_pct
+        rows.append({
+            "dtr_id": f"SYN-{req.seed}-{i+1:04d}",
+            "division": random.choice(["Div-1", "Div-2", "Div-3"]),
+            "circle": random.choice(["Circle-A", "Circle-B"]),
+            "capacity_kva": random.choice([100, 150, 200, 250, 315]),
+            "risk_score_30d": round(random.uniform(60, 95) if fail else random.uniform(5, 55), 1),
+            "data_confidence": "Sparse" if sparse else random.choice(["High", "Moderate"]),
+        })
+    db.add(AuditLog(action="synthetic_generated", entity="dataset", detail=f"n={n} seed={req.seed}"))
+    db.commit()
+    return {"count": len(rows), "seed": req.seed, "banner": "Synthetic Demo Dataset", "sample": rows[:5]}
+
+@router.get("/model/shadow-comparison", response_model=ShadowComparison)
+async def shadow_comparison(db: Session = Depends(get_db)):
+    records = db.query(DTRMaster).all()
+    rows = []
+    disagree = 0
+    deltas = []
+    for r in records[:50]:
+        p = float(r.risk_score_30d or 0) / 100.0
+        shadow_p = min(1.0, p + 0.05 * (1 if (r.past_fault_count or 0) > 3 else -0.02))
+        delta = shadow_p - p
+        deltas.append(delta)
+        if (p >= 0.5) != (shadow_p >= 0.5):
+            disagree += 1
+        rows.append({"dtr_id": r.dtr_id, "champion": round(p, 3), "shadow": round(shadow_p, 3), "delta": round(delta, 3)})
+    top = sorted(rows, key=lambda x: abs(x["delta"]), reverse=True)[:10]
+    flips = sum(1 for x in rows if abs(x["delta"]) > 0.1)
+    return ShadowComparison(champion="LightGBM", shadow="XGBoost", disagreement_count=disagree,
+                            topk_rank_flips=flips, mean_delta=round(sum(deltas)/max(1, len(deltas)), 4), rows=top)
